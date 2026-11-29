@@ -10,6 +10,8 @@ Made for the staging demo data (source DEMO-PAYROLL, account 3099000001). Fake p
 | 4-member-import.csv | Admin (each new member gets the next MOAUM number and a set-up SMS) | Import members |
 | 5-invitations.csv | Secretary | Invitations → bulk |
 | 8-legacy-loans.csv | Admin (payroll source DEMO-PAYROLL, go-live date 2026-10-01, total still owed 236,666.67, 3 loans): the third row is refused, as its PIN is not on DEMO-PAYROLL and it gives no phone to create the member from (“Phone: enter a Nigerian mobile number for Unknown Person”); remove it, total 186,666.67, 2 loans. The Finance Manager brings them in | Legacy loans |
+| 9-legacy-arrears-check.csv | Admin, **dry run only** (DEMO-PAYROLL, go-live 2026-10-01, total still owed 186,666.67, 2 loans): Ngozi Eze is shown as behind at go-live by ₦30,000.00 principal + ₦4,500.00 interest. Never bring it in: 8-legacy-loans.csv is the one brought in (testing guide, level 4) | Legacy loans |
+| 10-november-over-and-under.csv | Treasurer (DEMO-PAYROLL, month 2026-11, SUPPLEMENTARY, Source Advice None, control total 160,000, 2 rows, payment dates in the file): Amina Bello pays well above her instalment, Tunde Adeyemi less (testing guide, level 5) | Remittance → Upload a remittance schedule |
 | 6-sample-document.pdf, 7-sample-id-card.jpg | anyone asked for a document or ID scan (the PDF also serves as a non-member guarantor's signed form) | any upload field |
 | x-voucher-wrong-month.xlsx | Finance Manager or Treasurer: must be refused (month) | |
 | x-voucher-unknown-staff-number.xlsx | must be refused (staff number not linked) | |

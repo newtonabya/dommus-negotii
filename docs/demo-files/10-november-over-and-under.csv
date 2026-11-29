@@ -1,0 +1,3 @@
+row_type,pin,member_name,loan_account_no,amount_paid,payment_date,period_covered,receipt_no,bank_credit_ref,row_note
+PAYROLL,S03020,Amina Bello,CSS-2026-00001,150000,2026-11-20,,,,Paid well above the instalment
+PAYROLL,S03027,Tunde Adeyemi,CSS-2026-00002,10000,2026-11-20,,,,Paid less than the instalment
