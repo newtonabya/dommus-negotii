@@ -61,12 +61,12 @@ def login_for(actor):
 ACTORS = [
     # (key, title, login actor prefix, one line, does, cannot)
     ("applicant", "Applicant", "Applicant (invited", "Someone invited to join. Has no login until they register.",
-     ["Opens the invitation link (find it in Staging outbox as Admin)", "Confirms their phone with a 6-digit code (also in the outbox)", "Enters their details, accepts the data protection notice, uploads an ID card scan, sets a password", "Gets an SMS with their MOAUM number (MOAUM/0001 onwards) once registered"],
+     ["Opens the invitation link (find it in Staging outbox as Admin)", "Confirms their phone with a 6-digit code (also in the outbox); the screen says where it went, and offers “Send it by email instead” when the invitation has an email","Enters their details, accepts the data protection notice, uploads an ID card scan, sets a password", "Gets an SMS with their MOAUM number (MOAUM/0001 onwards) once registered"],
      ["Sign in before registering", "Use a link meant for someone else, or one that has expired (7 days)", "On staging the demo invitation (Peter Agbo) expired on 15 November: the Secretary resends it from Invitations for a fresh 7-day link, or invite someone new (scenario 1)"]),
     ("pending", "Registered, waiting", "Registered, waiting", "Has registered; a Loan Officer must check the ID and activate them.",
      ["Signs in and sees that the membership is being reviewed, with their MOAUM number already shown"], ["Apply for a loan or see member pages until activated", "On staging the demo login (Fatima Danjuma) has since been activated, so it opens as an active member: to see this state, register someone new (scenario 1) and stop before the Loan Officer activates them"]),
     ("member", "Member", "Member with no loan", "An active member. Sees only their own records.",
-     ["Applies for a loan online with their own bank account (the number is checked against the bank as it is typed); the guarantor accepts by an SMS link, and one who is not a member also signs the paper form", "Sees whether the guarantor has accepted, declined or not answered yet", "Sees their MOAUM number and PIN on Home, and every loan they have taken under Loan history", "Requests profile changes (a new phone is confirmed by code)", "Downloads a copy of their personal data", "Sees their Overpayment Credit and asks for it to be refunded (the account number is checked against the bank as it is typed)"],
+     ["Applies for a loan online with their own bank account (the number is checked against the bank as it is typed); the guarantor accepts by an SMS link, and one who is not a member also signs the paper form", "Sees whether the guarantor has accepted, declined or not answered yet", "Sees their MOAUM number and PIN on Home, and every loan they have taken under Loan history", "Requests profile changes (a new phone is confirmed by code)", "Chooses on My details whether messages and one-time codes come by SMS or email; on any code screen asks for one code the other way", "Sets a password from a Loan Officer's sign-in link when they can't get a code", "Downloads a copy of their personal data", "Sees their Overpayment Credit and asks for it to be refunded (the account number is checked against the bank as it is typed)"],
      ["See anyone else's record", "Open any staff page", "Have more than 2 active (paid-out) loans at a time"]),
     ("borrower", "Borrower", "Borrower with an active loan", "A member repaying a loan through payroll.",
      ["Sees each active loan's next instalment on Home, worked out from what was actually repaid", "Sees the actual repayment schedule (paid, left, overdue) beside the plan fixed at payout, and every repayment with its interest/principal split", "Downloads the statement, a payoff quote and a receipt per repayment", "Checks a receipt with its QR code"],
@@ -74,8 +74,8 @@ ACTORS = [
     ("SECRETARY", "Secretary", "Secretary", "Front desk: brings people in.",
      ["Sends invitations, one at a time or from a list", "Sees the member directory (no KYC details)", "Sends announcements"], ["See ID scans or addresses (KYC)", "Touch loans or money"]),
     ("LOAN_OFFICER", "Loan Officer", "Loan Officer", "Checks members and loan applications.",
-     ["Activates or declines registrations, records payroll staff numbers", "Approves profile changes", "Captures paper applications, verifies, recommends or declines loans", "Prints the guarantor form for a guarantor who is not a member, and sends or resends the guarantor's SMS request", "Sees each member's loan history (Members → the member)", "Captures a member's signed refund request (account number checked against the bank as it is typed)"],
-     ["Approve a loan (Management does)", "Verify a loan whose guarantor hasn't accepted by SMS", "Act on their own loan or membership"]),
+     ["Activates or declines registrations, records payroll staff numbers", "Approves profile changes", "Captures paper applications, verifies, recommends or declines loans", "Prints the guarantor form for a guarantor who is not a member, and sends or resends the guarantor's request (by SMS; while SMS is off by email, or the link is shown to hand over)", "Makes a one-time sign-in link (link + QR, 30 minutes) for a member who can't get an SMS code: Members → the member", "Sees each member's loan history (Members → the member)", "Captures a member's signed refund request (account number checked against the bank as it is typed)"],
+     ["Approve a loan (Management does)", "Verify a loan whose guarantor hasn't accepted by link", "Act on their own loan or membership, or make a sign-in link for it"]),
     ("CASHIER", "Cashier", "Cashier", "Records money that the bank has confirmed.",
      ["Prepares disbursement and refund vouchers with the transfer evidence", "Records and applies lodgements the Finance Manager has verified", "Records bank charges, interest and transfers from statement lines"],
      ["Verify anything they prepared", "Pay a loan into an account other than the one on the application without writing why (the Finance Manager sees both)", "Pay out a loan whose guarantor hasn't accepted, or that would give the member a third active loan", "Record a lodgement the bank hasn't confirmed (refused, and logged)", "Create a lodgement or receipt from nothing"]),
@@ -91,7 +91,7 @@ ACTORS = [
     ("AUDITOR", "Auditor", "Auditor", "Reads everything, changes nothing.",
      ["Searches and exports the audit trail", "Exports the full ledger with evidence references", "Sees the dashboard, reports, members and evidence"], ["Change anything at all"]),
     ("ADMIN", "Admin", "Admin", "Sets the system up; handles no money or members' records.",
-     ["Creates staff and assigns roles", "Sets up payroll sources and bank accounts, uploads bank opening balances", "Imports existing members from a list", "Proposes setting changes; sets module status; runs jobs", "Staging only: reads the outbox"],
+     ["Creates staff and assigns roles", "Sets up payroll sources and bank accounts, uploads bank opening balances", "Imports existing members from a list, and MOAUM's legacy loans list (with any arrears at go-live)", "Proposes setting changes; sets module status; runs jobs", "Staging only: reads the outbox"],
      ["Commit an opening balance they uploaded", "Approve financial settings", "Hold any other role"]),
     ("GMD", "GMD", "GMD", "Oversight across the whole portal.",
      ["Reads the consolidated dashboard and drills into any figure", "Sends invitations and announcements", "Closes exceptions the Finance Manager has reviewed, with evidence and a reason"],
@@ -122,7 +122,7 @@ def actor_card(a):
 
 GROUPS = [
     ("Portal and setup", ["users.manage", "sources.manage", "bankAccounts.manage", "modules.manage", "jobs.run", "settings.read", "settings.change", "settings.financial.propose", "settings.financial.approve", "audit.read", "announcement.send", "dashboard.gmd.read", "evidence.upload", "evidence.read"]),
-    ("Members", ["invitation.send", "invitation.read", "member.directory.read", "member.kyc.read", "member.import.upload", "member.activate", "member.profileChange.approve", "self.loan.apply", "self.profileChange.request", "self.refund.request", "self.read"]),
+    ("Members", ["invitation.send", "invitation.read", "member.directory.read", "member.kyc.read", "member.import.upload", "member.activate", "member.signInLink.issue", "member.profileChange.approve", "self.loan.apply", "self.profileChange.request", "self.refund.request", "self.read"]),
     ("Loans", ["guarantorForm.print", "loan.application.captureAssisted", "loan.verify", "loan.recommend", "loan.decline", "loan.approve", "loan.reject", "loan.cancelApproved", "voucher.disbursement.prepare", "voucher.disbursement.verify", "payoffQuote.issue"]),
     ("Payroll schedules (Track A)", ["deductionSchedule.read", "sourceAdvice.upload", "schedule.upload", "schedule.commit", "correction.prepare", "correction.verify", "reclassification.prepare", "reclassification.verify"]),
     ("Bank (Track B)", ["bankOpening.upload", "bankOpening.commit", "bankStatement.upload", "bankCredit.tagMember", "lodgement.verify", "bankDebit.match", "lodgement.record", "bankLineEntry.record", "bankLineEntry.verify"]),
@@ -159,7 +159,7 @@ UPLOADS = [
     ("Cashier", "Transfer evidence for a refund voucher", "PDF, JPG or PNG", "10 MB", "6-sample-document.pdf"),
     ("Loan Officer / Treasurer", "Member's signed refund request, or request to refund a prepayment", "PDF, JPG or PNG", "10 MB", "6-sample-document.pdf"),
     ("Admin", "Bank statement showing the go-live opening balance", "PDF, image or spreadsheet", "10 MB", "6-sample-document.pdf"),
-    ("Admin", "Legacy loans: MOAUM's list as kept (SN, Name, PIN, Department, Tenure, Principal, Phone; optional rate_monthly_percent, legacy_account_no), with the payroll source chosen on the form; a PIN not yet a member is created from the row and needs its phone", "XLSX or CSV; template in the app", "2 MB", "8-legacy-loans.csv"),
+    ("Admin", "Legacy loans: MOAUM's list as kept (SN, Name, PIN, Department, Tenure, Principal, Phone; optional rate_monthly_percent, legacy_account_no, and arrears_principal / arrears_interest for a member already behind at go-live), with the payroll source chosen on the form; a PIN not yet a member is created from the row and needs its phone", "XLSX or CSV; template in the app", "2 MB", "8-legacy-loans.csv"),
 ]
 
 def uploads():
@@ -226,8 +226,8 @@ SCEN = [
      ["Admin: Legacy loans → payroll source DEMO-PAYROLL, go-live date 2026-10-01 (the approved setting), total still owed 236,666.67, 3 loans → 8-legacy-loans.csv → Check.",
       "Read the dry run: each PIN matched to a member on that payroll, amounts rounded to the kobo, the first instalment, warnings.",
       "Fix the file as the dry run says, then the Finance Manager opens it and brings the loans in."],
-     "Each loan gets a new CSS number with its old number beside it, starts on the go-live date and has one opening balance; no interest before go-live counts as revenue; the member's Loan history marks it “brought in at go-live”.",
-     ["The third row's PIN belongs to nobody and gives no phone (refused: a new member is created from the row only with their phone).", "Type a wrong total still owed (refused).", "Admin: commit your own upload (refused)."]),
+     "Each loan gets a new CSS number with its old number beside it, starts on the go-live date and has one opening balance; no interest before go-live counts as revenue; the member's Loan history marks it “brought in at go-live”. A row with arrears_principal and arrears_interest shows “Behind: …” on the dry run; that loan starts with an instalment “Arrears at go-live”, overdue from the next day and cleared first by repayments (the overdue interest counts as interest income when paid).",
+     ["The third row's PIN belongs to nobody and gives no phone (refused: a new member is created from the row only with their phone).", "Type a wrong total still owed (refused).", "Give a row more arrears_principal than its Principal (refused: the arrears principal is part of what is still owed).", "Admin: commit your own upload (refused)."]),
     ("Refunding Overpayment Credit", "Member → Management → Cashier → Finance Manager",
      ["Member (Ngozi): Overpayment Credit → ask for a refund: bank and 10-digit account number. The line under the number says whether it fits that bank (e.g. First Bank 3012345671 ✓; 3012345678 ✗).",
       "Management: Refunds → approve (or reject with a reason the member sees).",
@@ -292,7 +292,149 @@ SCEN = [
       "Staging with real SMS: in Vercel (staging project) set SMS_PROVIDER, the key, SMS_SENDER_ID and SMS_TEST_RECIPIENTS (your phone), redeploy, then sign in as a member whose phone is yours."],
      "“✓ Balance: NGN …”; after a send “✓ sent via bulksmsnigeria” with the provider's answer, and the message arrives. On staging, only SMS_TEST_RECIPIENTS get real SMS, each starting [STAGING]; everyone else is skipped and stays in the Staging outbox. The key is never printed.",
      ["Put a wrong token in the file (balance check fails; the send is refused).", "A number that isn't Nigerian (refused before anything is sent).", "On staging, a member whose phone isn't on SMS_TEST_RECIPIENTS: logged as skipped, nothing sent."]),
+    ("Members who can't get a text", "Loan Officer → Member; Member; Loan Officer → guarantor",
+     ["Loan Officer: Members → a member who never set up their login → Sign-in link → Make a sign-in link. Copy it (or scan the QR) and open it in a private window: set a password, tick the notice, sign in with the phone number.",
+      "Member with an email on record: My details → “Send my messages and codes by” Email → Save. Sign out → Forgot your password? → the phone number: the code arrives in the outbox as an email; under the code box press “Send it by SMS instead”.",
+      "Loan Officer: on an application whose guarantor hasn't answered → Guarantor → Send the request again: the answer appears in place.",
+      "To see production's behaviour (SMS switched off): set SMS_ENABLED=false in the staging Vercel project and redeploy, repeat the steps above, then remove it."],
+     "The sign-in link works once, for 30 minutes, and a new one cancels the last; using it is in the audit trail (member.signin_link.issued / .used). With SMS on, codes follow the member's choice. With SMS off, every code, status message and guarantor link goes by email when there is one; for a guarantor with no email the Loan Officer sees the link with Copy link (audited, never shown to the applicant), and a member with no email gets in by a sign-in link.",
+     ["Open a used or expired sign-in link (refused: ask for a new one).", "Loan Officer: look for Sign-in link on your own membership (not there); Secretary: on any member (not there).", "Member with no email: choose Email (codes still come by SMS: there is nowhere else to send them).", "With SMS off: change your phone number on My details (not possible until SMS is on: the new number must receive a code)."]),
 ]
+
+# Levels: the whole portal from simple to complex, on staging's demo data as it stood on 29 November 2026.
+# Each level: (title, intro, warning or None, steps); each step: (who, where, do, expect, try or None).
+LEVELS = [
+    ("Look around", "Nothing here changes any data. It shows what each person sees, and what they can't.", None, [
+        ("Each staff role", "Staff tab", ["Sign in with each demo staff login (demo.<role>@dommus.invalid; passwords in .env.demo.local) and set up the authenticator app if asked."],
+         "Each lands on Staff home with its “Waiting for you” counts and the menu shown on its actor card above.", "As the Cashier, type /staff/admin/users in the address bar: refused."),
+        ("Admin", "Users & roles", ["Read the list of staff logins and their roles."],
+         "Every role has a login; nobody holds Admin or GMD together with another role.", "Try to give the Admin login a second role: refused."),
+        ("Loan Officer", "Members", ["List the members. Search S03048 and open Ngozi Eze's card."],
+         "14 members today, MOAUM/0001 to MOAUM/0014: all on DEMO-PAYROLL except Avadoo Abya (MOAUM/0011), who pays directly. Ngozi's page shows MOAUM/0005, PIN S03048 and her loan history.", None),
+        ("Secretary", "Members", ["Open the same member list."],
+         "Names, numbers and phones only: no addresses, next of kin or ID scans (that is KYC).", "Look for an ID scan link: there is none."),
+        ("Member: Amina Bello (08039855794)", "Member tab → Home, My loans, Loan history, My details", ["Read each page."],
+         "Home shows the next instalment of CSS-2026-00001 and a Messages card; My loans shows the actual repayment schedule beside the plan; My details shows “Send my messages and codes by”.", "Type /staff in the address bar: refused."),
+        ("Auditor", "Dashboard, Reports, Audit trail", ["Open each. In Reports press Last month and open any report."],
+         "Everything reads; nothing has a button that changes data.", None),
+    ]),
+    ("Single records", "One record at a time. These add data but nothing financial.", None, [
+        ("Secretary → applicant → Loan Officer", "Invitations, then the link in the Staging outbox", ["Invite someone new (any 080… number not on staging) with source DEMO-PAYROLL and an email such as you@example.com.", "Open the link from the outbox in a private window and register with 7-sample-id-card.jpg. On the code step, press “Send it by email instead” once.", "Loan Officer: Members → the applicant → record payroll staff number S05001 → Activate. (Scenario 1 in full.)"],
+         "The code arrives by email in the outbox after the switch. The applicant becomes ACTIVE with the next MOAUM number (MOAUM/0015 unless something else was added first).", "Activate before recording the staff number: refused."),
+        ("The new member → Loan Officer", "Member tab → My details; then Staff → Profile changes", ["As the new member, change the home address and send it for review.", "Loan Officer: approve it."],
+         "The address changes only after approval; the member's Home Messages card shows “the change to your details was approved”.", "Loan Officer: try to approve a change to your own membership, if your login has one: refused."),
+        ("Loan Officer → the new member", "Staff → Members → the new member → Sign-in link", ["Make a sign-in link and open it in a private window. Set a new password."],
+         "“Your password is set”; the old password no longer works. The link works once, for 30 minutes.", "Open the link again: “expired or was already used”."),
+        ("Admin", "Remittance sources → Add a source", ["Code TEST-LEVELS, name “Test payroll (levels)”. Press Add."],
+         "Listed as active. Nothing else uses it.", "Add the same code again: refused."),
+        ("Admin", "Bank accounts → Add an account", ["Bank “Test Bank (levels)”, name “MOAUM Credit Super Store”, number 3099000099."],
+         "Listed as active. Step 4.6 gives it an opening balance, then deactivates it, so it doesn't block the month-end in level 7.", None),
+        ("Admin → Management", "Settings", ["Admin: propose “Active loans per member” = 3, effective a future date, reason “Level 2 test only”.", "Management: reject it, reason “Test only”."],
+         "The proposal waits, then shows as rejected. The limit stays 2.", "Admin: look for Approve on your own proposal: not there."),
+    ]),
+    ("One loan, start to finish", "Scenario 3, step by step, with the money moving at the end.", "The payout (step 3.6) is permanent: it posts cash out of First Bank (demo) and Ngozi's loan becomes active.", [
+        ("Member: Ngozi Eze (08036390371)", "Member tab → Apply for a loan", ["₦100,000 over 4 months. Guarantor: a MOAUM member, PIN S03020 (Amina Bello). Bank First Bank, account 3012345671, name Ngozi Eze (the line under the number says it fits First Bank). Submit."],
+         "Submitted with a loan number; an SMS to Amina in the Staging outbox with her accept/decline link.", "As the Loan Officer, verify it now: refused, the guarantor hasn't accepted."),
+        ("Guarantor: Amina Bello", "Staging outbox → the SMS to Amina → its link, private window", ["Press I accept."],
+         "“You accepted this guarantee.” Ngozi's loan page reads “Guarantor's answer: Accepted”.", "Open the link again: it can't be answered twice."),
+        ("Loan Officer", "Loans → Ngozi's application", ["Mark verified, then Recommend with a comment."],
+         "It moves to Management; the exposure panel shows Ngozi's active loans.", None),
+        ("Management", "Loans → Ngozi's application", ["Approve ₦80,000 over 4 months (less than asked)."],
+         "Approved, waiting for payment. Ngozi's Messages show the approval.", "Approve more than ₦100,000: refused."),
+        ("Cashier", "Loans → the loan → Disbursement voucher", ["Paid from First Bank (demo), value date today, reference TRF-LEVELS-01, evidence 6-sample-document.pdf. The beneficiary is filled in from the application."],
+         "The voucher waits for the Finance Manager.", "Change one digit of the account number: a red box asks why you're paying a different account."),
+        ("Finance Manager", "Loans → the loan → Verify the disbursement voucher", ["Verify and activate."],
+         "The loan is ACTIVE from today; Ngozi's Home shows its next instalment, Loan history 1 ongoing, Messages “paid out”.", "As the Cashier who prepared it, verify: refused."),
+        ("Loan Officer → guarantor → Cashier", "Loans → CSS-2026-00007 (Emeka Nwosu, approved)", ["This loan was approved before guarantors had to accept by link: its Guarantor card says “Not asked”. Press Send the request, accept it from the outbox link. (Scenario 4.) Don't pay it out: level 8 uses it."],
+         "The request is sent; once accepted, the Cashier can prepare its voucher.", "Cashier: prepare the voucher before the guarantor accepts: refused, “Don't pay out yet”."),
+    ]),
+    ("Uploads, small", "Lists in and out: members, invitations, legacy loans and a bank's opening balance.", "Steps 4.1, 4.3, 4.5 and 4.6 are permanent. After 4.5 Ngozi has 2 active loans (level 3 and her legacy loan), the most allowed.", [
+        ("Admin", "Import members → Upload a member list", ["Upload 4-member-import.csv, read the dry run, then Import."],
+         "Joseph Ochai (S04101) and Rebecca Aondo (S04102) become ACTIVE members with the next MOAUM numbers; each has a set-up SMS in the outbox.", "Import the same file again: every row refused, already a member."),
+        ("Loan Officer → Joseph Ochai", "Members → Joseph Ochai → Sign-in link", ["Instead of his SMS link, make a sign-in link and open it in a private window. Set a password and tick the notice."],
+         "The page asks for the data protection notice because he never set up his login; he can then sign in with 08096869693.", None),
+        ("Secretary", "Invitations → upload a list", ["Upload 5-invitations.csv."],
+         "Blessing Iyorwuese (DEMO-PAYROLL) and Samuel Ogbu (pays directly) are invited; their links are in the outbox.", "In a copy, change one phone to 12345: that row is skipped with a reason, the other still goes."),
+        ("Admin", "Legacy loans → Check a file of loans", ["Payroll source DEMO-PAYROLL, go-live date 2026-10-01, total still owed 186,666.67, 2 loans. File 9-legacy-arrears-check.csv. Press Check. Read it, then don't bring it in."],
+         "Ngozi's row shows “Behind: ₦30,000.00 + ₦4,500.00 interest” and “Behind at go-live by ₦34,500.00 … overdue from the start and deducted first”. Terver's row is up to date.", "In a copy, put 130000 as Ngozi's arrears principal: refused, it can't be more than the principal still owed."),
+        ("Admin → Finance Manager", "Legacy loans", ["Check 8-legacy-loans.csv with total 236,666.67 and 3 loans: row 3 is refused (PIN S09999 is on no payroll and has no phone).", "Remove row 3 and check again with 186,666.67 and 2 loans.", "Finance Manager: open it and press Bring in. (Scenario 10.)"],
+         "Two loans brought in with new CSS numbers beside LEGACY-S03048 and LEGACY-S03055, starting 2026-10-01, one opening balance each. Their Loan history says “brought in at go-live”.", "Admin: bring in your own upload: refused."),
+        ("Admin → Finance Manager → Admin", "Bank → Test Bank (levels) → Go-live opening balance; then Bank accounts", ["Balance date 2026-10-01 (the go-live date), ₦500,000.00, evidence 6-sample-document.pdf. Save.", "Finance Manager: commit it.", "Admin: Bank accounts → deactivate Test Bank (levels)."],
+         "OPENING_BALANCE posts for the test account; once deactivated it no longer needs statements, so month-end isn't blocked.", "Admin: commit your own opening balance: refused. A balance date other than 2026-10-01: refused."),
+    ]),
+    ("Money coming in", "What MOAUM asks the bursary for, and what comes back.", "Step 5.2 posts repayments (permanent; a correction in 5.5 can reverse a row, never delete it).", [
+        ("Treasurer", "Remittance → Deduction schedule for the bursary", ["DEMO-PAYROLL, first month empty → Show schedule. Download the Excel for every remaining month."],
+         "It starts at 2026-12 (November is remitted). The legacy loans from 4.5 and Ngozi's loan from level 3 are in it; the Excel has only SN, NAME, PNO, AMOUNT, STARTDATE, ENDDATE. (Scenario 8.)", "Type 2026-11 as the first month: refused, November is finished."),
+        ("Treasurer", "Remittance → Upload a remittance schedule", ["DEMO-PAYROLL, month 2026-11, SUPPLEMENTARY, Source Advice None, control total 160,000, 2 rows. File 10-november-over-and-under.csv. Check, read the dry run, Post."],
+         "Posted as the next SCH/REF number. Amina's ₦150,000 is well above her instalment; Tunde's ₦10,000 is below his. Each gets an SMS in the outbox and a line in their Messages.", "Dry run with control total 150,000: refused, the rows don't add up."),
+        ("Member: Amina Bello", "Member tab → Home, then My loans → CSS-2026-00001", ["Read the next instalment and the actual repayment schedule. Download the receipt for the new repayment and open its QR link."],
+         "The extra went to principal: later instalments are smaller, the plan's amounts struck through beside them, and “Paid ahead of time” lists it. The receipt check says genuine. (Scenario 18.)", None),
+        ("Loan Officer", "Loans → CSS-2026-00002 (Tunde Adeyemi); Reports → Arrears listing", ["Read his actual repayment schedule, then the arrears listing."],
+         "His unpaid part stays due with the next instalment, overdue once its date passes; he is on the arrears listing.", None),
+        ("Treasurer → Finance Manager", "Remittance → the schedule posted in 5.2 → Prepare a correction", ["Tick Tunde's row (reverse it), reason “Level 5 test: wrong amount”, document 6-sample-document.pdf.", "Finance Manager: Verify and post. (Scenario 9.)"],
+         "Tunde's row is struck through; his loan is recomputed as if it had never been paid. Nothing is deleted.", "Finance Manager: prepare the correction yourself: only the Treasurer who posted it can."),
+        ("Treasurer → Finance Manager", "Refunds → Refund a prepayment", ["Loan CSS-2026-00001 → Amina's 5.2 repayment → move ₦20,000 to Overpayment Credit, reason “Member asked for it back”, document 6-sample-document.pdf.", "Finance Manager: verify. (Scenario 12.)"],
+         "Amina's later instalments rise by that much; ₦20,000 appears as her Overpayment Credit, ready to refund.", "Move more than went to principal: refused."),
+    ]),
+    ("The bank", "The November statement, a member's direct payment, the payroll's lodgement and a bank charge.", "Statement lines, lodgements and bank entries are permanent.", [
+        ("Finance Manager", "Bank → First Bank (demo) → Import a statement", ["Period 2026-11-01 to 2026-11-07, opening 4,313,577.06, closing 4,547,274.56, file 3-bank-statement-2026-11-01-to-07.csv. (Scenario 5.)"],
+         "Three lines: NIP-90112 ₦15,000 from Ngozi, SLIP-NOV-0412 ₦218,750 from the bursary, SMSCHG ₦52.50.", "Import it with opening 4,313,000.00: refused, it doesn't follow on from the last statement."),
+        ("Finance Manager", "Bank → Matching → the NIP-90112 credit", ["A member paid this directly → MOAUM/0005 (or PIN S03048) → Tag. Note its DP-… reference."],
+         "The credit waits under “Direct payments not yet on a schedule”.", None),
+        ("Treasurer", "Remittance → Upload a remittance schedule", ["Open 2-november-2026-schedule-with-lodgement.xlsx. On Ngozi Eze's rows (S03048) put her legacy loan's CSS number (the one beside LEGACY-S03048 from 4.5) in loan_account_no: her level-3 loan was paid out after these November dates.", "Add one Rows line: DIRECT, MOAUM/0005, Ngozi Eze, the same legacy CSS number, 15000, 2026-11-03, and the DP-… reference in bank_credit_ref.", "Upload: 2026-11, SUPPLEMENTARY, Source Advice None, control total 233,750, 6 rows. Check, Post. (Scenario 6.)"],
+         "Posted with the next SCH/REF number; lodgement SLIP-NOV-0412 ₦218,750 shows as “Recorded, not yet paid”. Ngozi's rows go wholly to her legacy loan (a row that names a loan goes to that loan), no longer to Overpayment Credit; the DIRECT row's credit becomes a verified lodgement.", "Use the DP-… reference on another member's row: refused. (Also worth a look, dry run only: leave Ngozi's loan number blank and see how her rows are shared across her two loans, oldest first.)"),
+        ("Finance Manager", "Bank → Matching → the 6 November credit", ["Choose lodgement SLIP-NOV-0412 ₦218,750 → Verify."],
+         "The lodgement is verified at the bank.", None),
+        ("Cashier → Finance Manager", "Bank → Cashier; then Bank → Entries waiting for verification", ["Cashier: Record and apply SLIP-NOV-0412. Record the 7 November ₦52.50 debit as Bank charge.", "Finance Manager: verify the charge."],
+         "The lodgement is cash in; ₦52.50 is cash out once verified.", "Cashier: look for a way to record a lodgement that isn't verified: there is none (an attempt through the API is refused and logged)."),
+    ]),
+    ("Month end", "Bank against ledger, exceptions, closing a month, then the oversight views.", "Closing a month is permanent and can't be undone. Close September only: the launch walkthrough closes October on staging with its own data, so leave October open if you will still run it.", [
+        ("Finance Manager", "Reconciliation → 2026-09 → Run reconciliation", ["September is the first month with ledger activity, so it is the first to close. First Bank (demo) has statements to 31 October, enough for September."],
+         "Bank against ledger for First Bank (demo), every reconciling item listed, any difference raised as an exception.", "If it refuses, it names the account that lacks an opening balance or statements: usually the test account from 4.6 left active."),
+        ("Finance Manager → GMD", "Exceptions", ["Finance Manager: open an exception from the run (or any open one), add a note and 6-sample-document.pdf as supporting evidence.", "GMD: close it with a reason and the document. (Scenario 13.)"],
+         "Open → Under review → Closed, each step with who and when. Loan balances never change.", "GMD: close one nobody has reviewed, or without evidence: refused. Finance Manager: look for Close: not there."),
+        ("Finance Manager", "Reconciliation → Close 2026-09", ["Press Close."],
+         "September is under Closed months with its reconciliation and report PDFs. The next month to close is 2026-10.", "Close 2026-11: refused, it hasn't ended."),
+        ("Finance Manager", "Reconciliation → 2026-10 → Run reconciliation", ["Run it and read it, but don't close October (see the warning above). Statements now reach 7 November, enough for October."],
+         "October's reconciliation is shown and saved; October stays open.", None),
+        ("GMD", "Dashboard → any figure", ["Open cash position, interest earned and exceptions; click a figure to drill down to its ledger entries and evidence. (Scenario 16.)"],
+         "Interest earned counts interest only: never principal, opening balances or Overpayment Credit.", "Look for a button that changes money: there is none."),
+        ("Auditor", "Reports; Audit trail; Reports → Ledger export", ["Reports → Last month → any report, as PDF and Excel. Audit trail → filter by demo.cashier. Ledger export (Excel)."],
+         "Every action from these levels is in the audit trail with who and when; downloads are audited too.", None),
+    ]),
+    ("Edge cases and refusals", "What the portal must refuse, and how it behaves while SMS is switched off.", "Step 8.5 changes a staging setting in Vercel: put it back afterwards.", [
+        ("Member → Loan Officer → Management", "Amina Bello applies twice more", ["Amina (1 active loan) applies twice; guarantors accept; Loan Officer verifies and recommends both; Management approves the first, then the second. Then cancel the approved one and reject the other. (Scenario 19.)"],
+         "The second approval is refused: 1 active loan and 1 approved waiting to be paid reach the limit of 2.", "Ngozi (2 active loans since 4.5): apply again: refused at submission."),
+        ("Each pair of roles", "Wherever a second person must act", ["Try each in turn: the Cashier verifies their own voucher; the Admin commits their own opening balance; the Treasurer verifies their own correction; a Loan Officer approves a change to their own membership; the Finance Manager closes an exception."],
+         "Every one is refused (or has no button), and the attempt is in the audit trail where it reached the server.", None),
+        ("Finance Manager or Treasurer", "Remittance → upload each wrong file", ["x-voucher-wrong-month.xlsx for 2026-11; x-voucher-unknown-staff-number.xlsx; 10-november-over-and-under.csv a second time."],
+         "Refused for the wrong month, for a staff number not linked to any member, and for duplicate rows. Nothing is posted.", "x-schedule-moves-2500-between-members.xlsx naming a November Source Advice: refused (per-member totals differ); with Source Advice None it would post."),
+        ("Cashier → Finance Manager", "Loans → CSS-2026-00007 (Emeka, guarantor accepted in 3.7) → Disbursement voucher", ["Change the account number to another bank's, give a reason of at least 10 characters, send.", "Finance Manager: read the red notice on Verify, then Return the voucher. (Scenario 20.)"],
+         "Both accounts and the Cashier's reason show in red; nothing is paid.", "Send the changed account with no reason: refused."),
+        ("You (in Vercel), then Loan Officer and members", "Vercel → dommus-negotii-staging → Settings → Environment Variables; then the portal", ["In the staging Vercel project add SMS_ENABLED=false and redeploy.", "Sign in as Newton Abya, kennedy Keng Abya or Abya Dooshima (they have real emails): codes now go by email.", "On an application whose guarantor hasn't answered, the Loan Officer's Send the request goes by email, or shows the link with Copy link if the guarantor has no email.", "A member asks to change their phone: no code; the Loan Officer must tick that they confirmed it in person.", "Remove SMS_ENABLED and redeploy. (Scenario 23.)"],
+         "Nothing is texted while it is off; every message still appears in the member's Messages card.", "With SMS off, approve the phone change without the tick: refused."),
+    ]),
+]
+
+def levels():
+    out = []
+    for li, (title, intro, warn, steps) in enumerate(LEVELS, 1):
+        rows = []
+        for si, (who, where, do, expect, brk) in enumerate(steps, 1):
+            dos = "".join(f"<li>{e(d)}</li>" for d in do)
+            br = f'<p class="try"><span class="label">Try to break it</span>{e(brk)}</p>' if brk else ""
+            rows.append(f'''<li class="lstep" id="level-{li}-{si}">
+  <div class="lhead"><span class="lnum">{li}.{si}</span><span class="lwho">{e(who)}</span></div>
+  <p class="where">{e(where)}</p>
+  <ul>{dos}</ul>
+  <p class="expect"><span class="label">Expect</span>{e(expect)}</p>{br}
+</li>''')
+        w = f'<p class="warn"><span class="label">Permanent</span>{e(warn)}</p>' if warn else ""
+        out.append(f'''<article class="level" id="level-{li}">
+  <header><span class="num">{li}</span><div><h3>{e(title)}</h3><p class="who">{e(intro)}</p></div></header>
+  {w}<ol class="lsteps">{"".join(rows)}</ol>
+</article>''')
+    return "".join(out)
 
 def scenarios():
     out = []
@@ -374,6 +516,18 @@ table.plain { min-width: 760px; }
 .who { color: var(--muted); font-size: 13px; }
 .expect { background: var(--ok-soft); border-radius: 8px; padding: 8px 12px; font-size: 13.5px; }
 .break { background: var(--bad-soft); border-radius: 8px; padding: 8px 12px; }
+.levels { display: flex; flex-direction: column; gap: 14px; }
+.level { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; }
+.level header { display: flex; gap: 12px; align-items: flex-start; }
+.warn { background: var(--bad-soft); border-radius: 8px; padding: 8px 12px; font-size: 13.5px; }
+.lsteps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.lstep { border-top: 1px solid var(--line); padding-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.lstep ul { margin: 0; padding-left: 18px; font-size: 13.5px; display: flex; flex-direction: column; gap: 3px; }
+.lhead { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.lnum { font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--accent); }
+.lwho { font-weight: 700; font-size: 14px; }
+.where { color: var(--muted); font-size: 13px; }
+.try { background: var(--bad-soft); border-radius: 8px; padding: 6px 12px; font-size: 13px; }
 .later ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
 footer { color: var(--muted); font-size: 12.5px; }
 a { color: var(--accent); }
@@ -395,7 +549,7 @@ page = f"""<title>Dommus Staging Test Guide</title>
       <div class="fact"><span class="label">First staff sign-in</span><strong>Authenticator app</strong><span class="line">Every staff login must set up a code app (Google or Microsoft Authenticator): one entry per login.</span></div>
       <div class="fact"><span class="label">Links and codes</span><strong>Admin → Staging outbox</strong><span class="line">Invitation links, phone codes and staff password links appear there for 24 hours instead of being sent.</span></div>
     </div>
-    <nav class="toc" aria-label="Sections"><a href="#actors">Actors</a><a href="#pairs">Two-person rules</a><a href="#matrix">Who can do what</a><a href="#uploads">Uploads and file formats</a><a href="#scenarios">Scenarios</a><a href="#walkthrough">Launch walkthrough</a><a href="#later">Not built yet</a></nav>
+    <nav class="toc" aria-label="Sections"><a href="#actors">Actors</a><a href="#pairs">Two-person rules</a><a href="#matrix">Who can do what</a><a href="#uploads">Uploads and file formats</a><a href="#levels">Level by level</a><a href="#scenarios">Scenarios</a><a href="#walkthrough">Launch walkthrough</a><a href="#later">Not built yet</a></nav>
   </div>
 
   <section id="actors">
@@ -437,6 +591,12 @@ page = f"""<title>Dommus Staging Test Guide</title>
     {uploads()}
   </section>
 
+  <section id="levels">
+    <h2>Test it level by level</h2>
+    <p>The whole portal from the simplest check to the most complex, in eight levels on staging's demo data (DEMO-PAYROLL) as it stood on 29 November 2026. Each level relies only on earlier levels and what is already on staging; where a step is one of the scenarios below, it says which. Steps marked permanent can't be undone: staging keeps them.</p>
+    <div class="levels">{levels()}</div>
+  </section>
+
   <section id="scenarios">
     <h2>Scenarios to test</h2>
     <p>Each follows a real situation across the actors involved, with what should happen and the mistakes the system must refuse.</p>
@@ -459,7 +619,7 @@ page = f"""<title>Dommus Staging Test Guide</title>
   <section id="later" class="later">
     <h2>Not built yet</h2>
     <ul>
-      <li>Real SMS and email delivery: staging writes every message to the Staging outbox instead. The Termii account can be checked from your computer first (scenario 22); production then gets its four values, and Resend's for email.</li>
+      <li>Real SMS delivery on the live site: it waits for BulkSMSNigeria to approve the sender ID MOAUMCSL. Until then the live site runs with SMS switched off (scenario 23, level 8.5). Staging writes every message to the Staging outbox; the SMS account can be checked from your computer (scenario 22).</li>
       <li>A name check of a bank account with the bank (needs a payment provider); the account number is only checked against the bank's check digit.</li>
     </ul>
   </section>
