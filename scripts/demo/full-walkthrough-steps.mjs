@@ -307,7 +307,7 @@ export const PHASES = [
       { id: "7.2", roles: ["MEMBER", "MANAGEMENT"], who: "Dauda Musa → Management", where: "Member tab → Credit → Ask for a refund; staff: Refunds",
         do: ["Dauda asks for 5,000 to First Bank 3012345671 (Dauda Musa), then withdraws it.", "He asks again. Management: Reject, “Bring a signed request to the office”."],
         expect: "The first shows Withdrawn, the second Rejected with the reason; his credit stays ₦5,000.00.",
-        try: "While a request is open, ask again: refused (the open request already holds the credit: “available to refund is ₦0.00”).",
+        try: "While a request is open, ask again: “A refund for this member is already in progress.”",
         covers: ["/member/credit#requestRefundAction", "/member/credit#cancelRefundAction", "/staff/refunds#rejectRefundAction"], checked: "rehearsed" },
       { id: "7.3", roles: ["TREASURER", "FINANCE_MANAGER"], who: "Treasurer ↔ Finance Manager", where: "Loans → Refunds → Move a repayment to credit",
         do: ["Loan CSS-2026-00002 (Bem Tyokaa), his 13 Nov ₦133,500 repayment (SCH/REF/0002), amount 20,000, reason “Bem asked for ₦20,000 of his extra repayment back”, request docs/walkthrough/files/W15-bem-request-email.pdf.", "Finance Manager: Return, “Attach Bem's signed request”. Treasurer: prepare again with W16-bem-request-signed.pdf. Finance Manager: Verify."],

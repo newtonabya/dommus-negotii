@@ -21,6 +21,7 @@ import { placeholderEmail } from "@/modules/credit/members/rules";
 import { prepareReclassification, returnReclassification, verifyReclassification } from "@/modules/credit/refunds/reclassifications";
 import {
   approveRefund,
+  cancelRefund,
   captureRefundRequest,
   creditMovements,
   prepareRefundVoucher,
@@ -129,6 +130,16 @@ describeDb("refunds and reclassification (F12)", () => {
     await expect(rejectRefund(db, management, another.id, "no")).rejects.toThrow(/Say why/);
     await rejectRefund(db, management, another.id, "Member asked to keep the credit");
     expect(await overpaymentCredit(db, m.id)).toBe(2_000_000n);
+  });
+
+  it("says a refund is already in progress when the open request holds all the credit, then allows a new one once it is withdrawn", async () => {
+    const { member: m, user } = await member();
+    await credit(m.id, 500_000n);
+    const first = await requestRefund(db, user, { amount: "5,000", ...bank });
+    await expect(requestRefund(db, user, { amount: "5,000", ...bank })).rejects.toThrow(/already in progress/);
+    await cancelRefund(db, user, first.id);
+    await expect(requestRefund(db, user, { amount: "6,000", ...bank })).rejects.toThrow(/available to refund is ₦5,000.00/);
+    expect((await requestRefund(db, user, { amount: "5,000", ...bank })).status).toBe("REQUESTED");
   });
 
   it("moves a prepayment to Overpayment Credit so the loan is as if it was never paid, before the next regular schedule", async () => {

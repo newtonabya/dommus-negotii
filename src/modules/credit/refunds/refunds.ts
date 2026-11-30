@@ -74,9 +74,10 @@ async function createRequest(db: PrismaClient, actor: RefundActor, memberId: str
   const data = parseRequest(input);
   const member = await db.member.findUnique({ where: { id: memberId } });
   if (!member || (member.status !== "ACTIVE" && member.status !== "EXITED")) throw new RefundError("Only members can be refunded.");
+  // Checked before the amount: an open request holds the credit, so the amount check would say "₦0.00 available".
+  if (await db.refund.findFirst({ where: { memberId, status: { in: ["REQUESTED", "APPROVED"] } } })) throw new RefundError("A refund for this member is already in progress.");
   const available = await refundableCredit(db, memberId);
   if (data.amount > available) throw new RefundError(`The Overpayment Credit available to refund is ${naira(available)}.`);
-  if (await db.refund.findFirst({ where: { memberId, status: { in: ["REQUESTED", "APPROVED"] } } })) throw new RefundError("A refund for this member is already in progress.");
   const refund = await db.refund.create({ data: { ...data, memberId, channel, requestEvidenceId, requestedById: actor.id } });
   await writeAudit(db, {
     action: channel === "PORTAL" ? "self.refund.request" : "refund.captureRequest",

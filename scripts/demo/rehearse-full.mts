@@ -24,7 +24,7 @@ process.env.APP_STAGE = "staging";
 process.env.SMS_PROVIDER = "log";
 
 const { createClient } = await import("@/lib/db");
-const { todayInLagos } = await import("@/lib/dates");
+const { localDate, todayInLagos } = await import("@/lib/dates");
 const { getEvidenceStore } = await import("@/evidence/store");
 const { approveChange, getDateSetting, getRateSetting, proposeChange, rejectChange, withdrawChange } = await import("@/shell/settings/settings");
 const { createSource, setSourceActive } = await import("@/modules/credit/members/sources");
@@ -121,7 +121,7 @@ await step("1 · Interest rate: a proposal withdrawn, another rejected; the rate
   await withdrawChange(db, admin, a.id);
   const b = await proposeChange(db, admin, { key: "interest_rate_bps", value: "8", effectiveFrom: later, reason: "Walkthrough: a proposal to reject" });
   await rejectChange(db, mgmt, b.id, "Walkthrough check only");
-  expectEq("interest rate (bps) at go-live", await getRateSetting(db, "interest_rate_bps", "2026-10-01"), 750);
+  expectEq("interest rate (bps) at go-live", await getRateSetting(db, "interest_rate_bps", localDate("2026-10-01")), 750);
 });
 
 // ── Phase 2: members (the parts with figures; registrations need SMS codes on screen) ──
@@ -192,7 +192,7 @@ await step("3 · Ifeoma Ade's loan today: arrears overdue", async () => {
   console.log(`     · today (${today}): principal arrears ${live!.state.principalArrears}, interest arrears ${live!.state.interestArrears}, next ${live!.next?.amount} (overdue ${live!.next?.overdue}) due ${live!.next?.dueDate}`);
 });
 await step("3 · Report: Legacy loans and opening balances", async () => {
-  const report = await REPORTS.find((r) => r.key === "legacy-opening")!.build(db, { from: "2026-10-01", to: today });
+  const report = await REPORTS.find((r) => r.key === "legacy-opening")!.build(db, { from: localDate("2026-10-01"), to: today });
   const totals = report.totals ?? [];
   expectEq("report: opening balances total (kobo)", totals[5], 58_000_000n);
   expectEq("report: behind at go-live total (kobo)", totals[6], 2_300_000n);
@@ -491,7 +491,7 @@ await step("8.5 · GMD dashboard and reports", async () => {
   results["dashboard revenue"] = JSON.stringify(d.revenue, big).slice(0, 800);
   console.log(`     · credit ${results["dashboard credit"]}\n     · cash ${results["dashboard cash"]}\n     · revenue ${results["dashboard revenue"]}`);
   for (const [key, from, to] of [["interest-income", "2026-10-01", "2026-10-31"], ["interest-income", "2026-11-01", today], ["arrears", "2026-10-01", today], ["overpayment-credits", "2026-10-01", today], ["prior-period", "2026-10-01", today], ["active-loans", "2026-10-01", today]] as const) {
-    const r = await REPORTS.find((x) => x.key === key)!.build(db, { from, to });
+    const r = await REPORTS.find((x) => x.key === key)!.build(db, { from: localDate(from), to: localDate(to) });
     results[`report ${key} ${from}`] = `rows ${r.rows.length}; totals ${JSON.stringify(r.totals ?? [], big)}`;
     console.log(`     · ${key} ${from}..${to}: ${results[`report ${key} ${from}`]}`);
   }
