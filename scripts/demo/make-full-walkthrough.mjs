@@ -40,7 +40,7 @@ const stepHtml = (s) => `<li class="step" id="s-${e(s.id)}" data-roles="${e(s.ro
   <div class="body">
     <div class="top"><span class="num">${e(s.id)}</span><span class="who">${e(s.who)}</span>${s.permanent ? '<span class="tag perm">permanent</span>' : ""}<span class="tag ${s.checked === "rehearsed" ? "ok" : "scr"}">${s.checked === "rehearsed" ? "figures rehearsed" : "click through"}</span></div>
     <p class="where">${e(s.where)}</p>
-    <ol>${s.do.map((d) => `<li>${e(d)}</li>`).join("")}</ol>
+    ${s.do?.length ? `<ol>${s.do.map((d) => `<li>${e(d)}</li>`).join("")}</ol>` : ""}
     <p class="fact exp"><span>Expect</span>${e(s.expect)}</p>
     ${s.try ? `<p class="fact try"><span>Try to break it</span>${e(s.try)}</p>` : ""}
     ${s.why ? `<p class="fact why"><span>Why</span>${e(s.why)}</p>` : ""}

@@ -1,0 +1,3 @@
+row_type,pin,member_name,loan_account_no,amount_paid,payment_date,period_covered,receipt_no,bank_credit_ref,row_note
+PAYROLL,LP1005,Kelechi Obi,,25000,2026-11-13,2026-11,,,Corrected by the bursary
+PAYROLL,LP1004,Dauda Musa,,5000,2026-11-13,2026-11,,,Corrected by the bursary
