@@ -45,13 +45,12 @@ details summary { cursor:pointer; font-weight:700; }
 
   <section class="panel" id="env"><h2>The environment</h2>
     <ul>
-      <li>Everything runs on <b>http://localhost:3400</b> against an empty Neon branch, <code>walkthrough</code>, in the staging project. Never staging's demo data, never the live site.</li>
-      <li>Start: <code>node scripts/demo/walkthrough-dev.mjs</code> in the <code>dommus-negotii</code> folder. Stop the normal dev server first (both use the <code>.next</code> folder).</li>
-      <li>It runs in staging mode: no real SMS or email. Every message (invitation links, codes, staff password links) is in <b>Administration → Staging outbox</b> once the Admin exists; before that, in the terminal.</li>
+      <li><b>Where:</b> hosted at <b><a href="https://dommus-negotii-walkthrough.vercel.app">https://dommus-negotii-walkthrough.vercel.app</a></b> (Vercel project <code>dommus-negotii-walkthrough</code>, deploys the git branch <code>walkthrough</code>), so testers need only a browser. Or on this computer: <code>node scripts/demo/walkthrough-dev.mjs</code> in the <code>dommus-negotii</code> folder → <b>http://localhost:3400</b> (stop the normal dev server first). Both use the same empty Neon branch, <code>walkthrough</code>, in the staging project: never staging's demo data, never the live site. Use one or the other, not both. Below, <code>&lt;site&gt;</code> means whichever you use.</li>
+      <li>It runs in staging mode: no real SMS or email. Every message (invitation links, codes, staff password links) is in <b>Administration → Staging outbox</b> once the Admin exists; before that, in the terminal (local) or the Vercel project's Logs (hosted).</li>
       <li>The first Admin's setup token is <code>WALK_SETUP_TOKEN</code> in <code>.env.walkthrough.local</code> (git-ignored).</li>
-      <li>Files: <code>docs/launch-files</code> (L…, documents/D…, ID-…), <code>docs/demo-files</code> (6-, 7-) and <code>docs/walkthrough/files</code> (W…).</li>
-      <li><b>Start again</b> from nothing: empty the branch and rerun every migration (ask Claude, or follow <code>docs/walkthrough/README.md</code>). Uploaded files in <code>.evidence-store-walkthrough</code> can simply be deleted.</li>
-      <li><b>When you're finished</b>: delete the <code>walkthrough</code> branch in the Neon console (staging project → Branches), and <code>.env.walkthrough.local</code>.</li>
+      <li>Files: <code>docs/launch-files</code> (L…, documents/D…, ID-…), <code>docs/demo-files</code> (6-, 7-) and <code>docs/walkthrough/files</code> (W…) in the repository. A tester on another computer needs a copy of those three folders.</li>
+      <li><b>Start again</b> from nothing: empty the branch and rerun every migration (ask Claude, or follow <code>docs/walkthrough/README.md</code>). Locally uploaded files in <code>.evidence-store-walkthrough</code> go too; hosted uploads stay in the evidence bucket, which never deletes (a re-upload of the same file is simply recognised).</li>
+      <li><b>When you're finished</b>: delete the <code>walkthrough</code> branch in the Neon console (staging project → Branches), the Vercel project <code>dommus-negotii-walkthrough</code>, its address in the evidence bucket's allowed origins, the git branch <code>walkthrough</code>, and <code>.env.walkthrough.local</code>.</li>
     </ul>
   </section>
 
@@ -59,8 +58,8 @@ details summary { cursor:pointer; font-weight:700; }
   <input type="checkbox" class="tick" data-id="1.1" aria-label="Done: step 1.1">
   <div class="body">
     <div class="top"><span class="num">1.1</span><span class="who">You</span><span class="tag scr">click through</span></div>
-    <p class="where">A terminal in the dommus-negotii folder; then a browser</p>
-    <ol><li>Run node scripts/demo/walkthrough-dev.mjs (or start “walkthrough” in the browser pane).</li><li>Open http://localhost:3400, then http://localhost:3400/api/v1/health.</li></ol>
+    <p class="where">A browser (hosted), or a terminal in the dommus-negotii folder first (local)</p>
+    <ol><li>Hosted: nothing to start. Local: run node scripts/demo/walkthrough-dev.mjs (or start “walkthrough” in the browser pane).</li><li>Open &lt;site&gt;, then &lt;site&gt;/api/v1/health.</li></ol>
     <p class="fact exp"><span>Expect</span>A yellow “STAGING — test data only” banner and the sign-in page. The health page answers {&quot;status&quot;:&quot;ok&quot;,…}.</p>
     
     
@@ -70,7 +69,7 @@ details summary { cursor:pointer; font-weight:700; }
   <input type="checkbox" class="tick" data-id="1.2" aria-label="Done: step 1.2">
   <div class="body">
     <div class="top"><span class="num">1.2</span><span class="who">You, becoming the first Admin</span><span class="tag perm">permanent</span><span class="tag scr">click through</span></div>
-    <p class="where">http://localhost:3400/setup</p>
+    <p class="where">&lt;site&gt;/setup</p>
     <ol><li>Setup token: the WALK_SETUP_TOKEN value in .env.walkthrough.local.</li><li>Full name Ada Admin, email admin@walkthrough.test, a password of at least 10 characters. Press Create Admin.</li></ol>
     <p class="fact exp"><span>Expect</span>The Admin exists; you're sent to sign in.</p>
     <p class="fact try"><span>Try to break it</span>Use a wrong token first: refused. After it works, open /setup again: it no longer offers the form (it works once, while no Admin exists).</p>
@@ -181,7 +180,7 @@ details summary { cursor:pointer; font-weight:700; }
   <div class="body">
     <div class="top"><span class="num">1.12</span><span class="who">Admin → Loan Officer</span><span class="tag scr">click through</span></div>
     <p class="where">Administration → Modules</p>
-    <ol><li>Set CREDIT to Degraded, reason “Walkthrough: banner check”. Open http://localhost:3400/api/v1/modules/CREDIT/status.</li><li>Set it to Offline. As the Loan Officer, try any action (for example adding a payroll staff number in phase 2).</li><li>Set it back to Live.</li></ol>
+    <ol><li>Set CREDIT to Degraded, reason “Walkthrough: banner check”. Open &lt;site&gt;/api/v1/modules/CREDIT/status.</li><li>Set it to Offline. As the Loan Officer, try any action (for example adding a payroll staff number in phase 2).</li><li>Set it back to Live.</li></ol>
     <p class="fact exp"><span>Expect</span>Degraded shows a banner on staff pages and the status page says DEGRADED; Offline refuses every Credit action but pages stay readable; Live clears it.</p>
     
     
@@ -918,17 +917,17 @@ details summary { cursor:pointer; font-weight:700; }
   <div class="body">
     <div class="top"><span class="num">9.5</span><span class="who">You</span><span class="tag scr">click through</span></div>
     <p class="where">PowerShell, while the walkthrough app runs</p>
-    <ol><li>Invoke-RestMethod -Method Post -Uri &quot;http://localhost:3400/api/v1/sms/delivery/log&quot; -ContentType application/json -Body '{&quot;status&quot;:&quot;DELIVERED&quot;}'</li><li>The same with ?token=walkthrough-delivery-test at the end of the address.</li></ol>
+    <ol><li>Invoke-RestMethod -Method Post -Uri &quot;&lt;site&gt;/api/v1/sms/delivery/log&quot; -ContentType application/json -Body '{&quot;status&quot;:&quot;DELIVERED&quot;}'</li><li>The same with ?token=… at the end of the address: hosted, the WALK_SMS_WEBHOOK_SECRET value in .env.walkthrough.local; local, walkthrough-delivery-test.</li></ol>
     <p class="fact exp"><span>Expect</span>Without the token: 401 Unauthorized. With it: ok (nothing matched, so nothing changes). On the live site the provider calls this with the real secret and messages turn DELIVERED or FAILED.</p>
     
-    <p class="fact why"><span>Why</span>The walkthrough launcher sets SMS_WEBHOOK_SECRET=walkthrough-delivery-test; a site without the secret answers 503.</p>
+    <p class="fact why"><span>Why</span>The hosted project has its own SMS_WEBHOOK_SECRET; the local launcher sets walkthrough-delivery-test. A site without the secret answers 503.</p>
     <p class="covers">Covers: <code>/api/v1/sms/delivery/[provider]</code></p>
   </div>
 </li></ol></section><section class="phase" id="p10"><h2><span class="pn">Phase 10</span> Refusals and security</h2><p class="intro">What the portal refuses, whoever asks: pages outside a role, members on staff pages, a module taken offline, a guarantor form missing, idle sessions; and where the refusals are recorded.</p><ol class="steps"><li class="step" id="s-10.1" data-roles="CASHIER">
   <input type="checkbox" class="tick" data-id="10.1" aria-label="Done: step 10.1">
   <div class="body">
     <div class="top"><span class="num">10.1</span><span class="who">Cashier</span><span class="tag scr">click through</span></div>
-    <p class="where">Type http://localhost:3400/staff/admin/users</p>
+    <p class="where">Type &lt;site&gt;/staff/admin/users</p>
     
     <p class="fact exp"><span>Expect</span>“Not available to you” (403) with a link home. The attempt is in the audit trail as auth.forbidden.</p>
     <p class="fact try"><span>Try to break it</span>The same for /staff/audit. On pages the Cashier may read, buttons outside the role are simply not there (e.g. no Close on Reconciliation).</p>
@@ -939,7 +938,7 @@ details summary { cursor:pointer; font-weight:700; }
   <input type="checkbox" class="tick" data-id="10.2" aria-label="Done: step 10.2">
   <div class="body">
     <div class="top"><span class="num">10.2</span><span class="who">Kelechi, then signed out</span><span class="tag scr">click through</span></div>
-    <p class="where">http://localhost:3400/staff/loans</p>
+    <p class="where">&lt;site&gt;/staff/loans</p>
     
     <p class="fact exp"><span>Expect</span>Kelechi (a member) gets “Not available to you”. Signed out, the same address goes to the sign-in page.</p>
     

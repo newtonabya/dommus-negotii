@@ -100,13 +100,12 @@ details summary { cursor:pointer; font-weight:700; }
 
   <section class="panel" id="env"><h2>The environment</h2>
     <ul>
-      <li>Everything runs on <b>http://localhost:3400</b> against an empty Neon branch, <code>walkthrough</code>, in the staging project. Never staging's demo data, never the live site.</li>
-      <li>Start: <code>node scripts/demo/walkthrough-dev.mjs</code> in the <code>dommus-negotii</code> folder. Stop the normal dev server first (both use the <code>.next</code> folder).</li>
-      <li>It runs in staging mode: no real SMS or email. Every message (invitation links, codes, staff password links) is in <b>Administration → Staging outbox</b> once the Admin exists; before that, in the terminal.</li>
+      <li><b>Where:</b> hosted at <b><a href="https://dommus-negotii-walkthrough.vercel.app">https://dommus-negotii-walkthrough.vercel.app</a></b> (Vercel project <code>dommus-negotii-walkthrough</code>, deploys the git branch <code>walkthrough</code>), so testers need only a browser. Or on this computer: <code>node scripts/demo/walkthrough-dev.mjs</code> in the <code>dommus-negotii</code> folder → <b>http://localhost:3400</b> (stop the normal dev server first). Both use the same empty Neon branch, <code>walkthrough</code>, in the staging project: never staging's demo data, never the live site. Use one or the other, not both. Below, <code>&lt;site&gt;</code> means whichever you use.</li>
+      <li>It runs in staging mode: no real SMS or email. Every message (invitation links, codes, staff password links) is in <b>Administration → Staging outbox</b> once the Admin exists; before that, in the terminal (local) or the Vercel project's Logs (hosted).</li>
       <li>The first Admin's setup token is <code>WALK_SETUP_TOKEN</code> in <code>.env.walkthrough.local</code> (git-ignored).</li>
-      <li>Files: <code>docs/launch-files</code> (L…, documents/D…, ID-…), <code>docs/demo-files</code> (6-, 7-) and <code>docs/walkthrough/files</code> (W…).</li>
-      <li><b>Start again</b> from nothing: empty the branch and rerun every migration (ask Claude, or follow <code>docs/walkthrough/README.md</code>). Uploaded files in <code>.evidence-store-walkthrough</code> can simply be deleted.</li>
-      <li><b>When you're finished</b>: delete the <code>walkthrough</code> branch in the Neon console (staging project → Branches), and <code>.env.walkthrough.local</code>.</li>
+      <li>Files: <code>docs/launch-files</code> (L…, documents/D…, ID-…), <code>docs/demo-files</code> (6-, 7-) and <code>docs/walkthrough/files</code> (W…) in the repository. A tester on another computer needs a copy of those three folders.</li>
+      <li><b>Start again</b> from nothing: empty the branch and rerun every migration (ask Claude, or follow <code>docs/walkthrough/README.md</code>). Locally uploaded files in <code>.evidence-store-walkthrough</code> go too; hosted uploads stay in the evidence bucket, which never deletes (a re-upload of the same file is simply recognised).</li>
+      <li><b>When you're finished</b>: delete the <code>walkthrough</code> branch in the Neon console (staging project → Branches), the Vercel project <code>dommus-negotii-walkthrough</code>, its address in the evidence bucket's allowed origins, the git branch <code>walkthrough</code>, and <code>.env.walkthrough.local</code>.</li>
     </ul>
   </section>
 
