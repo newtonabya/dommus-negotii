@@ -1,0 +1,1874 @@
+﻿{
+  "generatedAt": "2026-11-29T21:21:26.727Z",
+  "actions": [
+    {
+      "id": "/access/[token]#setPasswordFromLinkAction",
+      "file": "src/app/(auth)/access/[token]/actions.ts",
+      "name": "setPasswordFromLinkAction",
+      "permissions": [],
+      "public": true
+    },
+    {
+      "id": "/#resendCodeAction",
+      "file": "src/app/(auth)/code-actions.ts",
+      "name": "resendCodeAction",
+      "permissions": [],
+      "public": true
+    },
+    {
+      "id": "/forgot-password#resetByPhoneAction",
+      "file": "src/app/(auth)/forgot-password/actions.ts",
+      "name": "resetByPhoneAction",
+      "permissions": [],
+      "public": true
+    },
+    {
+      "id": "/guarantee/[token]#answerGuaranteeAction",
+      "file": "src/app/(auth)/guarantee/[token]/actions.ts",
+      "name": "answerGuaranteeAction",
+      "permissions": [],
+      "public": true
+    },
+    {
+      "id": "/member/credit#requestRefundAction",
+      "file": "src/app/(member)/member/credit/actions.ts",
+      "name": "requestRefundAction",
+      "permissions": [
+        "self.refund.request"
+      ],
+      "public": false
+    },
+    {
+      "id": "/member/credit#cancelRefundAction",
+      "file": "src/app/(member)/member/credit/actions.ts",
+      "name": "cancelRefundAction",
+      "permissions": [
+        "self.refund.request"
+      ],
+      "public": false
+    },
+    {
+      "id": "/member/loans#beginLoanUploadAction",
+      "file": "src/app/(member)/member/loans/actions.ts",
+      "name": "beginLoanUploadAction",
+      "permissions": [
+        "self.loan.apply"
+      ],
+      "public": false
+    },
+    {
+      "id": "/member/loans#finishLoanUploadAction",
+      "file": "src/app/(member)/member/loans/actions.ts",
+      "name": "finishLoanUploadAction",
+      "permissions": [
+        "self.loan.apply"
+      ],
+      "public": false
+    },
+    {
+      "id": "/member/loans#saveApplicationAction",
+      "file": "src/app/(member)/member/loans/actions.ts",
+      "name": "saveApplicationAction",
+      "permissions": [
+        "self.loan.apply"
+      ],
+      "public": false
+    },
+    {
+      "id": "/member/loans#cancelApplicationAction",
+      "file": "src/app/(member)/member/loans/actions.ts",
+      "name": "cancelApplicationAction",
+      "permissions": [
+        "self.loan.apply"
+      ],
+      "public": false
+    },
+    {
+      "id": "/member/profile#beginMemberUploadAction",
+      "file": "src/app/(member)/member/profile/actions.ts",
+      "name": "beginMemberUploadAction",
+      "permissions": [
+        "self.profileChange.request"
+      ],
+      "public": false
+    },
+    {
+      "id": "/member/profile#finishMemberUploadAction",
+      "file": "src/app/(member)/member/profile/actions.ts",
+      "name": "finishMemberUploadAction",
+      "permissions": [
+        "self.profileChange.request"
+      ],
+      "public": false
+    },
+    {
+      "id": "/member/profile#sendPhoneCodeAction",
+      "file": "src/app/(member)/member/profile/actions.ts",
+      "name": "sendPhoneCodeAction",
+      "permissions": [
+        "self.profileChange.request"
+      ],
+      "public": false
+    },
+    {
+      "id": "/member/profile#requestChangeAction",
+      "file": "src/app/(member)/member/profile/actions.ts",
+      "name": "requestChangeAction",
+      "permissions": [
+        "self.profileChange.request"
+      ],
+      "public": false
+    },
+    {
+      "id": "/member/profile#withdrawChangeAction",
+      "file": "src/app/(member)/member/profile/actions.ts",
+      "name": "withdrawChangeAction",
+      "permissions": [
+        "self.profileChange.request"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/admin/bank-accounts#createBankAccountAction",
+      "file": "src/app/(staff)/staff/admin/bank-accounts/actions.ts",
+      "name": "createBankAccountAction",
+      "permissions": [
+        "bankAccounts.manage"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/admin/bank-accounts#toggleBankAccountAction",
+      "file": "src/app/(staff)/staff/admin/bank-accounts/actions.ts",
+      "name": "toggleBankAccountAction",
+      "permissions": [
+        "bankAccounts.manage"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/admin/import-members#previewMemberImportAction",
+      "file": "src/app/(staff)/staff/admin/import-members/actions.ts",
+      "name": "previewMemberImportAction",
+      "permissions": [
+        "member.import.upload"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/admin/import-members#commitMemberImportAction",
+      "file": "src/app/(staff)/staff/admin/import-members/actions.ts",
+      "name": "commitMemberImportAction",
+      "permissions": [
+        "member.import.upload"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/admin/jobs#runJobAction",
+      "file": "src/app/(staff)/staff/admin/jobs/actions.ts",
+      "name": "runJobAction",
+      "permissions": [
+        "jobs.run"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/admin/modules#setModuleStatusAction",
+      "file": "src/app/(staff)/staff/admin/modules/actions.ts",
+      "name": "setModuleStatusAction",
+      "permissions": [
+        "modules.manage"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/admin/settings#changeSettingAction",
+      "file": "src/app/(staff)/staff/admin/settings/actions.ts",
+      "name": "changeSettingAction",
+      "permissions": [
+        "settings.change"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/admin/settings#proposeChangeAction",
+      "file": "src/app/(staff)/staff/admin/settings/actions.ts",
+      "name": "proposeChangeAction",
+      "permissions": [
+        "settings.financial.propose"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/admin/settings#approveChangeAction",
+      "file": "src/app/(staff)/staff/admin/settings/actions.ts",
+      "name": "approveChangeAction",
+      "permissions": [
+        "settings.financial.approve"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/admin/settings#rejectChangeAction",
+      "file": "src/app/(staff)/staff/admin/settings/actions.ts",
+      "name": "rejectChangeAction",
+      "permissions": [
+        "settings.financial.approve"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/admin/settings#withdrawChangeAction",
+      "file": "src/app/(staff)/staff/admin/settings/actions.ts",
+      "name": "withdrawChangeAction",
+      "permissions": [
+        "settings.financial.propose"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/admin/sources#createSourceAction",
+      "file": "src/app/(staff)/staff/admin/sources/actions.ts",
+      "name": "createSourceAction",
+      "permissions": [
+        "sources.manage"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/admin/sources#toggleSourceAction",
+      "file": "src/app/(staff)/staff/admin/sources/actions.ts",
+      "name": "toggleSourceAction",
+      "permissions": [
+        "sources.manage"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/admin/users#createStaffAction",
+      "file": "src/app/(staff)/staff/admin/users/actions.ts",
+      "name": "createStaffAction",
+      "permissions": [
+        "users.manage"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/admin/users#assignRoleAction",
+      "file": "src/app/(staff)/staff/admin/users/actions.ts",
+      "name": "assignRoleAction",
+      "permissions": [
+        "users.manage"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/admin/users#revokeRoleAction",
+      "file": "src/app/(staff)/staff/admin/users/actions.ts",
+      "name": "revokeRoleAction",
+      "permissions": [
+        "users.manage"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/admin/users#deactivateAction",
+      "file": "src/app/(staff)/staff/admin/users/actions.ts",
+      "name": "deactivateAction",
+      "permissions": [
+        "users.manage"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/admin/users#reactivateAction",
+      "file": "src/app/(staff)/staff/admin/users/actions.ts",
+      "name": "reactivateAction",
+      "permissions": [
+        "users.manage"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/admin/users#resendLinkAction",
+      "file": "src/app/(staff)/staff/admin/users/actions.ts",
+      "name": "resendLinkAction",
+      "permissions": [
+        "users.manage"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/announcements#previewAnnouncementAction",
+      "file": "src/app/(staff)/staff/announcements/actions.ts",
+      "name": "previewAnnouncementAction",
+      "permissions": [
+        "announcement.send"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/announcements#sendAnnouncementAction",
+      "file": "src/app/(staff)/staff/announcements/actions.ts",
+      "name": "sendAnnouncementAction",
+      "permissions": [
+        "announcement.send"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/bank#uploadOpeningAction",
+      "file": "src/app/(staff)/staff/bank/actions.ts",
+      "name": "uploadOpeningAction",
+      "permissions": [
+        "bankOpening.upload"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/bank#commitOpeningAction",
+      "file": "src/app/(staff)/staff/bank/actions.ts",
+      "name": "commitOpeningAction",
+      "permissions": [
+        "bankOpening.commit"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/bank#rejectOpeningAction",
+      "file": "src/app/(staff)/staff/bank/actions.ts",
+      "name": "rejectOpeningAction",
+      "permissions": [
+        "bankOpening.commit"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/bank#saveMappingAction",
+      "file": "src/app/(staff)/staff/bank/actions.ts",
+      "name": "saveMappingAction",
+      "permissions": [
+        "bankStatement.upload"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/bank#importStatementAction",
+      "file": "src/app/(staff)/staff/bank/actions.ts",
+      "name": "importStatementAction",
+      "permissions": [
+        "bankStatement.upload"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/bank#verifyLodgementAction",
+      "file": "src/app/(staff)/staff/bank/matching-actions.ts",
+      "name": "verifyLodgementAction",
+      "permissions": [
+        "lodgement.verify"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/bank#tagMemberAction",
+      "file": "src/app/(staff)/staff/bank/matching-actions.ts",
+      "name": "tagMemberAction",
+      "permissions": [
+        "bankCredit.tagMember"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/bank#matchVoucherAction",
+      "file": "src/app/(staff)/staff/bank/matching-actions.ts",
+      "name": "matchVoucherAction",
+      "permissions": [
+        "bankDebit.match"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/bank#verifyEntryAction",
+      "file": "src/app/(staff)/staff/bank/matching-actions.ts",
+      "name": "verifyEntryAction",
+      "permissions": [
+        "bankLineEntry.verify"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/bank#returnEntryAction",
+      "file": "src/app/(staff)/staff/bank/matching-actions.ts",
+      "name": "returnEntryAction",
+      "permissions": [
+        "bankLineEntry.verify"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/bank#recordLodgementAction",
+      "file": "src/app/(staff)/staff/bank/matching-actions.ts",
+      "name": "recordLodgementAction",
+      "permissions": [
+        "lodgement.record"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/bank#recordEntryAction",
+      "file": "src/app/(staff)/staff/bank/matching-actions.ts",
+      "name": "recordEntryAction",
+      "permissions": [
+        "bankLineEntry.record"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/exceptions#reviewExceptionAction",
+      "file": "src/app/(staff)/staff/exceptions/actions.ts",
+      "name": "reviewExceptionAction",
+      "permissions": [
+        "exception.review"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/exceptions#closeExceptionAction",
+      "file": "src/app/(staff)/staff/exceptions/actions.ts",
+      "name": "closeExceptionAction",
+      "permissions": [
+        "exception.close"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/legacy-loans#previewLegacyAction",
+      "file": "src/app/(staff)/staff/legacy-loans/actions.ts",
+      "name": "previewLegacyAction",
+      "permissions": [
+        "legacyImport.upload"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/legacy-loans#commitLegacyAction",
+      "file": "src/app/(staff)/staff/legacy-loans/actions.ts",
+      "name": "commitLegacyAction",
+      "permissions": [
+        "legacyImport.commit"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/loans/new#captureApplicationAction",
+      "file": "src/app/(staff)/staff/loans/new/actions.ts",
+      "name": "captureApplicationAction",
+      "permissions": [
+        "loan.application.captureAssisted"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/loans/[id]#verifyLoanAction",
+      "file": "src/app/(staff)/staff/loans/[id]/actions.ts",
+      "name": "verifyLoanAction",
+      "permissions": [
+        "loan.verify"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/loans/[id]#resendGuaranteeAction",
+      "file": "src/app/(staff)/staff/loans/[id]/actions.ts",
+      "name": "resendGuaranteeAction",
+      "permissions": [
+        "loan.verify"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/loans/[id]#recommendLoanAction",
+      "file": "src/app/(staff)/staff/loans/[id]/actions.ts",
+      "name": "recommendLoanAction",
+      "permissions": [
+        "loan.recommend"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/loans/[id]#declineLoanAction",
+      "file": "src/app/(staff)/staff/loans/[id]/actions.ts",
+      "name": "declineLoanAction",
+      "permissions": [
+        "loan.decline"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/loans/[id]#approveLoanAction",
+      "file": "src/app/(staff)/staff/loans/[id]/actions.ts",
+      "name": "approveLoanAction",
+      "permissions": [
+        "loan.approve"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/loans/[id]#rejectLoanAction",
+      "file": "src/app/(staff)/staff/loans/[id]/actions.ts",
+      "name": "rejectLoanAction",
+      "permissions": [
+        "loan.reject"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/loans/[id]#cancelApprovedLoanAction",
+      "file": "src/app/(staff)/staff/loans/[id]/actions.ts",
+      "name": "cancelApprovedLoanAction",
+      "permissions": [
+        "loan.cancelApproved"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/loans/[id]#prepareVoucherAction",
+      "file": "src/app/(staff)/staff/loans/[id]/actions.ts",
+      "name": "prepareVoucherAction",
+      "permissions": [
+        "voucher.disbursement.prepare"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/loans/[id]#verifyVoucherAction",
+      "file": "src/app/(staff)/staff/loans/[id]/actions.ts",
+      "name": "verifyVoucherAction",
+      "permissions": [
+        "voucher.disbursement.verify"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/loans/[id]#returnVoucherAction",
+      "file": "src/app/(staff)/staff/loans/[id]/actions.ts",
+      "name": "returnVoucherAction",
+      "permissions": [
+        "voucher.disbursement.verify"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/members#activateMemberAction",
+      "file": "src/app/(staff)/staff/members/actions.ts",
+      "name": "activateMemberAction",
+      "permissions": [
+        "member.activate"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/members#declineMemberAction",
+      "file": "src/app/(staff)/staff/members/actions.ts",
+      "name": "declineMemberAction",
+      "permissions": [
+        "member.activate"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/members#setPayrollStaffNoAction",
+      "file": "src/app/(staff)/staff/members/actions.ts",
+      "name": "setPayrollStaffNoAction",
+      "permissions": [
+        "member.activate"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/members#issueSignInLinkAction",
+      "file": "src/app/(staff)/staff/members/actions.ts",
+      "name": "issueSignInLinkAction",
+      "permissions": [
+        "member.signInLink.issue"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/members/invitations#sendInvitationAction",
+      "file": "src/app/(staff)/staff/members/invitations/actions.ts",
+      "name": "sendInvitationAction",
+      "permissions": [
+        "invitation.send"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/members/invitations#resendInvitationAction",
+      "file": "src/app/(staff)/staff/members/invitations/actions.ts",
+      "name": "resendInvitationAction",
+      "permissions": [
+        "invitation.send"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/members/invitations#revokeInvitationAction",
+      "file": "src/app/(staff)/staff/members/invitations/actions.ts",
+      "name": "revokeInvitationAction",
+      "permissions": [
+        "invitation.send"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/members/invitations#previewBulkInvitationsAction",
+      "file": "src/app/(staff)/staff/members/invitations/actions.ts",
+      "name": "previewBulkInvitationsAction",
+      "permissions": [
+        "invitation.send"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/members/invitations#sendBulkInvitationsAction",
+      "file": "src/app/(staff)/staff/members/invitations/actions.ts",
+      "name": "sendBulkInvitationsAction",
+      "permissions": [
+        "invitation.send"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/members/profile-changes#approveProfileChangeAction",
+      "file": "src/app/(staff)/staff/members/profile-changes/actions.ts",
+      "name": "approveProfileChangeAction",
+      "permissions": [
+        "member.profileChange.approve"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/members/profile-changes#rejectProfileChangeAction",
+      "file": "src/app/(staff)/staff/members/profile-changes/actions.ts",
+      "name": "rejectProfileChangeAction",
+      "permissions": [
+        "member.profileChange.approve"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/reconciliation#runReconciliationAction",
+      "file": "src/app/(staff)/staff/reconciliation/actions.ts",
+      "name": "runReconciliationAction",
+      "permissions": [
+        "reconciliation.run"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/reconciliation#closeMonthAction",
+      "file": "src/app/(staff)/staff/reconciliation/actions.ts",
+      "name": "closeMonthAction",
+      "permissions": [
+        "month.close"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/refunds#captureRefundAction",
+      "file": "src/app/(staff)/staff/refunds/actions.ts",
+      "name": "captureRefundAction",
+      "permissions": [
+        "refund.captureRequest"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/refunds#approveRefundAction",
+      "file": "src/app/(staff)/staff/refunds/actions.ts",
+      "name": "approveRefundAction",
+      "permissions": [
+        "refund.approve"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/refunds#rejectRefundAction",
+      "file": "src/app/(staff)/staff/refunds/actions.ts",
+      "name": "rejectRefundAction",
+      "permissions": [
+        "refund.approve"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/refunds#prepareRefundVoucherAction",
+      "file": "src/app/(staff)/staff/refunds/actions.ts",
+      "name": "prepareRefundVoucherAction",
+      "permissions": [
+        "voucher.refund.prepare"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/refunds#verifyRefundVoucherAction",
+      "file": "src/app/(staff)/staff/refunds/actions.ts",
+      "name": "verifyRefundVoucherAction",
+      "permissions": [
+        "voucher.refund.verify"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/refunds#returnRefundVoucherAction",
+      "file": "src/app/(staff)/staff/refunds/actions.ts",
+      "name": "returnRefundVoucherAction",
+      "permissions": [
+        "voucher.refund.verify"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/refunds#prepareReclassificationAction",
+      "file": "src/app/(staff)/staff/refunds/actions.ts",
+      "name": "prepareReclassificationAction",
+      "permissions": [
+        "reclassification.prepare"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/refunds#verifyReclassificationAction",
+      "file": "src/app/(staff)/staff/refunds/actions.ts",
+      "name": "verifyReclassificationAction",
+      "permissions": [
+        "reclassification.verify"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/refunds#returnReclassificationAction",
+      "file": "src/app/(staff)/staff/refunds/actions.ts",
+      "name": "returnReclassificationAction",
+      "permissions": [
+        "reclassification.verify"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/remittance#uploadAdviceAction",
+      "file": "src/app/(staff)/staff/remittance/actions.ts",
+      "name": "uploadAdviceAction",
+      "permissions": [
+        "sourceAdvice.upload"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/remittance#previewScheduleAction",
+      "file": "src/app/(staff)/staff/remittance/actions.ts",
+      "name": "previewScheduleAction",
+      "permissions": [
+        "schedule.upload"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/remittance#commitScheduleAction",
+      "file": "src/app/(staff)/staff/remittance/actions.ts",
+      "name": "commitScheduleAction",
+      "permissions": [
+        "schedule.commit"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/remittance#prepareCorrectionAction",
+      "file": "src/app/(staff)/staff/remittance/actions.ts",
+      "name": "prepareCorrectionAction",
+      "permissions": [
+        "correction.prepare"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/remittance#verifyCorrectionAction",
+      "file": "src/app/(staff)/staff/remittance/actions.ts",
+      "name": "verifyCorrectionAction",
+      "permissions": [
+        "correction.verify"
+      ],
+      "public": false
+    },
+    {
+      "id": "/staff/remittance#returnCorrectionAction",
+      "file": "src/app/(staff)/staff/remittance/actions.ts",
+      "name": "returnCorrectionAction",
+      "permissions": [
+        "correction.verify"
+      ],
+      "public": false
+    },
+    {
+      "id": "/join/[token]#requestCodeAction",
+      "file": "src/app/join/[token]/actions.ts",
+      "name": "requestCodeAction",
+      "permissions": [],
+      "public": true
+    },
+    {
+      "id": "/join/[token]#beginScanUploadAction",
+      "file": "src/app/join/[token]/actions.ts",
+      "name": "beginScanUploadAction",
+      "permissions": [],
+      "public": true
+    },
+    {
+      "id": "/join/[token]#finishScanUploadAction",
+      "file": "src/app/join/[token]/actions.ts",
+      "name": "finishScanUploadAction",
+      "permissions": [],
+      "public": true
+    },
+    {
+      "id": "/join/[token]#checkDetailsAction",
+      "file": "src/app/join/[token]/actions.ts",
+      "name": "checkDetailsAction",
+      "permissions": [],
+      "public": true
+    },
+    {
+      "id": "/join/[token]#checkPasswordAction",
+      "file": "src/app/join/[token]/actions.ts",
+      "name": "checkPasswordAction",
+      "permissions": [],
+      "public": true
+    },
+    {
+      "id": "/join/[token]#registerAction",
+      "file": "src/app/join/[token]/actions.ts",
+      "name": "registerAction",
+      "permissions": [],
+      "public": true
+    },
+    {
+      "id": "/join/[token]#activateAction",
+      "file": "src/app/join/[token]/actions.ts",
+      "name": "activateAction",
+      "permissions": [],
+      "public": true
+    },
+    {
+      "id": "/#setPreferredChannelAction",
+      "file": "src/app/preferences-actions.ts",
+      "name": "setPreferredChannelAction",
+      "permissions": [],
+      "public": true
+    },
+    {
+      "id": "/setup#createFirstAdmin",
+      "file": "src/app/setup/actions.ts",
+      "name": "createFirstAdmin",
+      "permissions": [],
+      "public": true
+    },
+    {
+      "id": "/src/evidence#beginEvidenceUpload",
+      "file": "src/evidence/actions.ts",
+      "name": "beginEvidenceUpload",
+      "permissions": [
+        "evidence.upload"
+      ],
+      "public": false
+    },
+    {
+      "id": "/src/evidence#finishEvidenceUpload",
+      "file": "src/evidence/actions.ts",
+      "name": "finishEvidenceUpload",
+      "permissions": [
+        "evidence.upload"
+      ],
+      "public": false
+    }
+  ],
+  "pages": [
+    {
+      "route": "/",
+      "file": "src/app/page.tsx",
+      "permissions": [],
+      "area": "public"
+    },
+    {
+      "route": "/access/[token]",
+      "file": "src/app/(auth)/access/[token]/page.tsx",
+      "permissions": [],
+      "area": "public"
+    },
+    {
+      "route": "/forbidden",
+      "file": "src/app/forbidden/page.tsx",
+      "permissions": [],
+      "area": "public"
+    },
+    {
+      "route": "/forgot-password",
+      "file": "src/app/(auth)/forgot-password/page.tsx",
+      "permissions": [],
+      "area": "public"
+    },
+    {
+      "route": "/guarantee/[token]",
+      "file": "src/app/(auth)/guarantee/[token]/page.tsx",
+      "permissions": [],
+      "area": "public"
+    },
+    {
+      "route": "/join/[token]",
+      "file": "src/app/join/[token]/page.tsx",
+      "permissions": [],
+      "area": "public"
+    },
+    {
+      "route": "/member",
+      "file": "src/app/(member)/member/page.tsx",
+      "permissions": [],
+      "area": "member"
+    },
+    {
+      "route": "/member/credit",
+      "file": "src/app/(member)/member/credit/page.tsx",
+      "permissions": [],
+      "area": "member"
+    },
+    {
+      "route": "/member/history",
+      "file": "src/app/(member)/member/history/page.tsx",
+      "permissions": [],
+      "area": "member"
+    },
+    {
+      "route": "/member/loans",
+      "file": "src/app/(member)/member/loans/page.tsx",
+      "permissions": [],
+      "area": "member"
+    },
+    {
+      "route": "/member/loans/[id]",
+      "file": "src/app/(member)/member/loans/[id]/page.tsx",
+      "permissions": [],
+      "area": "member"
+    },
+    {
+      "route": "/member/loans/apply",
+      "file": "src/app/(member)/member/loans/apply/page.tsx",
+      "permissions": [],
+      "area": "member"
+    },
+    {
+      "route": "/member/profile",
+      "file": "src/app/(member)/member/profile/page.tsx",
+      "permissions": [],
+      "area": "member"
+    },
+    {
+      "route": "/reset-password",
+      "file": "src/app/(auth)/reset-password/page.tsx",
+      "permissions": [],
+      "area": "public"
+    },
+    {
+      "route": "/setup",
+      "file": "src/app/setup/page.tsx",
+      "permissions": [],
+      "area": "public"
+    },
+    {
+      "route": "/sign-in",
+      "file": "src/app/(auth)/sign-in/page.tsx",
+      "permissions": [],
+      "area": "public"
+    },
+    {
+      "route": "/staff",
+      "file": "src/app/(staff)/staff/page.tsx",
+      "permissions": [],
+      "area": "staff"
+    },
+    {
+      "route": "/staff/account",
+      "file": "src/app/(staff)/staff/account/page.tsx",
+      "permissions": [],
+      "area": "staff"
+    },
+    {
+      "route": "/staff/admin/bank-accounts",
+      "file": "src/app/(staff)/staff/admin/bank-accounts/page.tsx",
+      "permissions": [
+        "bankAccounts.manage"
+      ],
+      "area": "staff"
+    },
+    {
+      "route": "/staff/admin/import-members",
+      "file": "src/app/(staff)/staff/admin/import-members/page.tsx",
+      "permissions": [
+        "member.import.upload"
+      ],
+      "area": "staff"
+    },
+    {
+      "route": "/staff/admin/jobs",
+      "file": "src/app/(staff)/staff/admin/jobs/page.tsx",
+      "permissions": [
+        "jobs.run"
+      ],
+      "area": "staff"
+    },
+    {
+      "route": "/staff/admin/modules",
+      "file": "src/app/(staff)/staff/admin/modules/page.tsx",
+      "permissions": [
+        "modules.manage"
+      ],
+      "area": "staff"
+    },
+    {
+      "route": "/staff/admin/outbox",
+      "file": "src/app/(staff)/staff/admin/outbox/page.tsx",
+      "permissions": [
+        "users.manage"
+      ],
+      "area": "staff"
+    },
+    {
+      "route": "/staff/admin/settings",
+      "file": "src/app/(staff)/staff/admin/settings/page.tsx",
+      "permissions": [
+        "settings.read",
+        "settings.change",
+        "settings.financial.propose",
+        "settings.financial.approve"
+      ],
+      "area": "staff"
+    },
+    {
+      "route": "/staff/admin/sources",
+      "file": "src/app/(staff)/staff/admin/sources/page.tsx",
+      "permissions": [
+        "sources.manage"
+      ],
+      "area": "staff"
+    },
+    {
+      "route": "/staff/admin/users",
+      "file": "src/app/(staff)/staff/admin/users/page.tsx",
+      "permissions": [
+        "users.manage"
+      ],
+      "area": "staff"
+    },
+    {
+      "route": "/staff/announcements",
+      "file": "src/app/(staff)/staff/announcements/page.tsx",
+      "permissions": [
+        "announcement.send"
+      ],
+      "area": "staff"
+    },
+    {
+      "route": "/staff/audit",
+      "file": "src/app/(staff)/staff/audit/page.tsx",
+      "permissions": [
+        "audit.read"
+      ],
+      "area": "staff"
+    },
+    {
+      "route": "/staff/bank",
+      "file": "src/app/(staff)/staff/bank/page.tsx",
+      "permissions": [],
+      "area": "staff"
+    },
+    {
+      "route": "/staff/bank/ageing",
+      "file": "src/app/(staff)/staff/bank/ageing/page.tsx",
+      "permissions": [
+        "credit.read"
+      ],
+      "area": "staff"
+    },
+    {
+      "route": "/staff/bank/cashier",
+      "file": "src/app/(staff)/staff/bank/cashier/page.tsx",
+      "permissions": [
+        "credit.read"
+      ],
+      "area": "staff"
+    },
+    {
+      "route": "/staff/bank/matching",
+      "file": "src/app/(staff)/staff/bank/matching/page.tsx",
+      "permissions": [
+        "credit.read"
+      ],
+      "area": "staff"
+    },
+    {
+      "route": "/staff/dashboard",
+      "file": "src/app/(staff)/staff/dashboard/page.tsx",
+      "permissions": [
+        "dashboard.gmd.read"
+      ],
+      "area": "staff"
+    },
+    {
+      "route": "/staff/dashboard/ledger",
+      "file": "src/app/(staff)/staff/dashboard/ledger/page.tsx",
+      "permissions": [
+        "dashboard.gmd.read"
+      ],
+      "area": "staff"
+    },
+    {
+      "route": "/staff/evidence",
+      "file": "src/app/(staff)/staff/evidence/page.tsx",
+      "permissions": [
+        "evidence.read",
+        "evidence.upload"
+      ],
+      "area": "staff"
+    },
+    {
+      "route": "/staff/exceptions",
+      "file": "src/app/(staff)/staff/exceptions/page.tsx",
+      "permissions": [],
+      "area": "staff"
+    },
+    {
+      "route": "/staff/legacy-loans",
+      "file": "src/app/(staff)/staff/legacy-loans/page.tsx",
+      "permissions": [
+        "legacyImport.upload",
+        "legacyImport.commit"
+      ],
+      "area": "staff"
+    },
+    {
+      "route": "/staff/legacy-loans/[id]",
+      "file": "src/app/(staff)/staff/legacy-loans/[id]/page.tsx",
+      "permissions": [
+        "legacyImport.commit",
+        "legacyImport.upload"
+      ],
+      "area": "staff"
+    },
+    {
+      "route": "/staff/loans",
+      "file": "src/app/(staff)/staff/loans/page.tsx",
+      "permissions": [
+        "credit.read",
+        "guarantorForm.print",
+        "loan.application.captureAssisted"
+      ],
+      "area": "staff"
+    },
+    {
+      "route": "/staff/loans/[id]",
+      "file": "src/app/(staff)/staff/loans/[id]/page.tsx",
+      "permissions": [
+        "credit.read"
+      ],
+      "area": "staff"
+    },
+    {
+      "route": "/staff/loans/new",
+      "file": "src/app/(staff)/staff/loans/new/page.tsx",
+      "permissions": [
+        "loan.application.captureAssisted"
+      ],
+      "area": "staff"
+    },
+    {
+      "route": "/staff/members",
+      "file": "src/app/(staff)/staff/members/page.tsx",
+      "permissions": [
+        "member.kyc.read",
+        "member.directory.read",
+        "member.activate",
+        "invitation.send"
+      ],
+      "area": "staff"
+    },
+    {
+      "route": "/staff/members/[id]",
+      "file": "src/app/(staff)/staff/members/[id]/page.tsx",
+      "permissions": [
+        "member.kyc.read",
+        "member.directory.read",
+        "member.signInLink.issue"
+      ],
+      "area": "staff"
+    },
+    {
+      "route": "/staff/members/invitations",
+      "file": "src/app/(staff)/staff/members/invitations/page.tsx",
+      "permissions": [
+        "invitation.send"
+      ],
+      "area": "staff"
+    },
+    {
+      "route": "/staff/members/profile-changes",
+      "file": "src/app/(staff)/staff/members/profile-changes/page.tsx",
+      "permissions": [
+        "member.profileChange.approve"
+      ],
+      "area": "staff"
+    },
+    {
+      "route": "/staff/reconciliation",
+      "file": "src/app/(staff)/staff/reconciliation/page.tsx",
+      "permissions": [
+        "credit.read"
+      ],
+      "area": "staff"
+    },
+    {
+      "route": "/staff/refunds",
+      "file": "src/app/(staff)/staff/refunds/page.tsx",
+      "permissions": [
+        "credit.read"
+      ],
+      "area": "staff"
+    },
+    {
+      "route": "/staff/remittance",
+      "file": "src/app/(staff)/staff/remittance/page.tsx",
+      "permissions": [
+        "sourceAdvice.upload",
+        "deductionSchedule.read",
+        "schedule.upload",
+        "credit.read"
+      ],
+      "area": "staff"
+    },
+    {
+      "route": "/staff/remittance/batches/[id]",
+      "file": "src/app/(staff)/staff/remittance/batches/[id]/page.tsx",
+      "permissions": [
+        "schedule.upload",
+        "schedule.commit"
+      ],
+      "area": "staff"
+    },
+    {
+      "route": "/staff/remittance/deductions",
+      "file": "src/app/(staff)/staff/remittance/deductions/page.tsx",
+      "permissions": [
+        "deductionSchedule.read"
+      ],
+      "area": "staff"
+    },
+    {
+      "route": "/staff/remittance/schedules/[id]",
+      "file": "src/app/(staff)/staff/remittance/schedules/[id]/page.tsx",
+      "permissions": [
+        "credit.read",
+        "correction.prepare",
+        "correction.verify"
+      ],
+      "area": "staff"
+    },
+    {
+      "route": "/staff/reports",
+      "file": "src/app/(staff)/staff/reports/page.tsx",
+      "permissions": [
+        "audit.read"
+      ],
+      "area": "staff"
+    },
+    {
+      "route": "/staff/reports/[key]",
+      "file": "src/app/(staff)/staff/reports/[key]/page.tsx",
+      "permissions": [],
+      "area": "staff"
+    },
+    {
+      "route": "/two-factor",
+      "file": "src/app/(auth)/two-factor/page.tsx",
+      "permissions": [],
+      "area": "public"
+    },
+    {
+      "route": "/two-factor/setup",
+      "file": "src/app/(auth)/two-factor/setup/page.tsx",
+      "permissions": [],
+      "area": "member"
+    },
+    {
+      "route": "/verify/[token]",
+      "file": "src/app/(auth)/verify/[token]/page.tsx",
+      "permissions": [],
+      "area": "public"
+    }
+  ],
+  "apiRoutes": [
+    {
+      "route": "/api/auth/[...all]",
+      "file": "src/app/api/auth/[...all]/route.ts",
+      "methods": []
+    },
+    {
+      "route": "/api/dev/evidence-store",
+      "file": "src/app/api/dev/evidence-store/route.ts",
+      "methods": [
+        "PUT",
+        "GET"
+      ]
+    },
+    {
+      "route": "/api/v1/audit/export",
+      "file": "src/app/api/v1/audit/export/route.ts",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "route": "/api/v1/deduction-schedule",
+      "file": "src/app/api/v1/deduction-schedule/route.ts",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "route": "/api/v1/evidence/[id]",
+      "file": "src/app/api/v1/evidence/[id]/route.ts",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "route": "/api/v1/guarantor-form",
+      "file": "src/app/api/v1/guarantor-form/route.ts",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "route": "/api/v1/health",
+      "file": "src/app/api/v1/health/route.ts",
+      "methods": []
+    },
+    {
+      "route": "/api/v1/jobs/run",
+      "file": "src/app/api/v1/jobs/run/route.ts",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "route": "/api/v1/loans/[id]/payoff-quote",
+      "file": "src/app/api/v1/loans/[id]/payoff-quote/route.ts",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "route": "/api/v1/loans/[id]/statement",
+      "file": "src/app/api/v1/loans/[id]/statement/route.ts",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "route": "/api/v1/me/data-copy",
+      "file": "src/app/api/v1/me/data-copy/route.ts",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "route": "/api/v1/modules/[code]/status",
+      "file": "src/app/api/v1/modules/[code]/status/route.ts",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "route": "/api/v1/receipts/[rowId]",
+      "file": "src/app/api/v1/receipts/[rowId]/route.ts",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "route": "/api/v1/reports/[key]",
+      "file": "src/app/api/v1/reports/[key]/route.ts",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "route": "/api/v1/sms/delivery/[provider]",
+      "file": "src/app/api/v1/sms/delivery/[provider]/route.ts",
+      "methods": [
+        "POST"
+      ]
+    },
+    {
+      "route": "/api/v1/templates/[file]",
+      "file": "src/app/api/v1/templates/[file]/route.ts",
+      "methods": [
+        "GET"
+      ]
+    }
+  ],
+  "permissions": [
+    {
+      "action": "users.manage",
+      "roles": [
+        "ADMIN"
+      ]
+    },
+    {
+      "action": "sources.manage",
+      "roles": [
+        "ADMIN"
+      ]
+    },
+    {
+      "action": "bankAccounts.manage",
+      "roles": [
+        "ADMIN"
+      ]
+    },
+    {
+      "action": "modules.manage",
+      "roles": [
+        "ADMIN"
+      ]
+    },
+    {
+      "action": "jobs.run",
+      "roles": [
+        "ADMIN"
+      ]
+    },
+    {
+      "action": "settings.read",
+      "roles": [
+        "ADMIN",
+        "MANAGEMENT",
+        "GMD",
+        "AUDITOR"
+      ]
+    },
+    {
+      "action": "settings.change",
+      "roles": [
+        "ADMIN"
+      ]
+    },
+    {
+      "action": "settings.financial.propose",
+      "roles": [
+        "ADMIN"
+      ]
+    },
+    {
+      "action": "settings.financial.approve",
+      "roles": [
+        "MANAGEMENT"
+      ]
+    },
+    {
+      "action": "audit.read",
+      "roles": [
+        "AUDITOR"
+      ]
+    },
+    {
+      "action": "announcement.send",
+      "roles": [
+        "GMD",
+        "SECRETARY"
+      ]
+    },
+    {
+      "action": "dashboard.gmd.read",
+      "roles": [
+        "GMD",
+        "AUDITOR"
+      ]
+    },
+    {
+      "action": "evidence.upload",
+      "roles": [
+        "TREASURER",
+        "FINANCE_MANAGER",
+        "CASHIER",
+        "LOAN_OFFICER",
+        "MANAGEMENT",
+        "GMD"
+      ]
+    },
+    {
+      "action": "evidence.read",
+      "roles": [
+        "TREASURER",
+        "FINANCE_MANAGER",
+        "CASHIER",
+        "LOAN_OFFICER",
+        "MANAGEMENT",
+        "GMD",
+        "AUDITOR"
+      ]
+    },
+    {
+      "action": "invitation.send",
+      "roles": [
+        "ADMIN",
+        "GMD",
+        "SECRETARY"
+      ]
+    },
+    {
+      "action": "invitation.read",
+      "roles": [
+        "ADMIN",
+        "GMD",
+        "SECRETARY",
+        "AUDITOR"
+      ]
+    },
+    {
+      "action": "member.directory.read",
+      "roles": [
+        "SECRETARY",
+        "LOAN_OFFICER",
+        "GMD",
+        "AUDITOR"
+      ]
+    },
+    {
+      "action": "member.kyc.read",
+      "roles": [
+        "LOAN_OFFICER",
+        "MANAGEMENT",
+        "AUDITOR"
+      ]
+    },
+    {
+      "action": "member.import.upload",
+      "roles": [
+        "ADMIN"
+      ]
+    },
+    {
+      "action": "member.activate",
+      "roles": [
+        "LOAN_OFFICER"
+      ]
+    },
+    {
+      "action": "member.signInLink.issue",
+      "roles": [
+        "LOAN_OFFICER"
+      ]
+    },
+    {
+      "action": "member.profileChange.approve",
+      "roles": [
+        "LOAN_OFFICER"
+      ]
+    },
+    {
+      "action": "self.loan.apply",
+      "roles": [
+        "MEMBER"
+      ]
+    },
+    {
+      "action": "self.profileChange.request",
+      "roles": [
+        "MEMBER"
+      ]
+    },
+    {
+      "action": "self.refund.request",
+      "roles": [
+        "MEMBER"
+      ]
+    },
+    {
+      "action": "self.read",
+      "roles": [
+        "MEMBER"
+      ]
+    },
+    {
+      "action": "loan.application.captureAssisted",
+      "roles": [
+        "LOAN_OFFICER"
+      ]
+    },
+    {
+      "action": "loan.verify",
+      "roles": [
+        "LOAN_OFFICER"
+      ]
+    },
+    {
+      "action": "guarantorForm.print",
+      "roles": [
+        "LOAN_OFFICER"
+      ]
+    },
+    {
+      "action": "loan.recommend",
+      "roles": [
+        "LOAN_OFFICER"
+      ]
+    },
+    {
+      "action": "loan.decline",
+      "roles": [
+        "LOAN_OFFICER"
+      ]
+    },
+    {
+      "action": "loan.approve",
+      "roles": [
+        "MANAGEMENT"
+      ]
+    },
+    {
+      "action": "loan.reject",
+      "roles": [
+        "MANAGEMENT"
+      ]
+    },
+    {
+      "action": "loan.cancelApproved",
+      "roles": [
+        "MANAGEMENT"
+      ]
+    },
+    {
+      "action": "voucher.disbursement.prepare",
+      "roles": [
+        "CASHIER"
+      ]
+    },
+    {
+      "action": "voucher.disbursement.verify",
+      "roles": [
+        "FINANCE_MANAGER"
+      ]
+    },
+    {
+      "action": "payoffQuote.issue",
+      "roles": [
+        "MEMBER",
+        "LOAN_OFFICER",
+        "TREASURER",
+        "FINANCE_MANAGER",
+        "MANAGEMENT"
+      ]
+    },
+    {
+      "action": "legacyImport.upload",
+      "roles": [
+        "ADMIN"
+      ]
+    },
+    {
+      "action": "legacyImport.commit",
+      "roles": [
+        "FINANCE_MANAGER"
+      ]
+    },
+    {
+      "action": "bankOpening.upload",
+      "roles": [
+        "ADMIN"
+      ]
+    },
+    {
+      "action": "bankOpening.commit",
+      "roles": [
+        "FINANCE_MANAGER"
+      ]
+    },
+    {
+      "action": "sourceAdvice.upload",
+      "roles": [
+        "FINANCE_MANAGER"
+      ]
+    },
+    {
+      "action": "schedule.upload",
+      "roles": [
+        "TREASURER"
+      ]
+    },
+    {
+      "action": "deductionSchedule.read",
+      "roles": [
+        "TREASURER",
+        "FINANCE_MANAGER"
+      ]
+    },
+    {
+      "action": "schedule.commit",
+      "roles": [
+        "TREASURER"
+      ]
+    },
+    {
+      "action": "correction.prepare",
+      "roles": [
+        "TREASURER"
+      ]
+    },
+    {
+      "action": "correction.verify",
+      "roles": [
+        "FINANCE_MANAGER"
+      ]
+    },
+    {
+      "action": "reclassification.prepare",
+      "roles": [
+        "TREASURER"
+      ]
+    },
+    {
+      "action": "reclassification.verify",
+      "roles": [
+        "FINANCE_MANAGER"
+      ]
+    },
+    {
+      "action": "bankStatement.upload",
+      "roles": [
+        "FINANCE_MANAGER"
+      ]
+    },
+    {
+      "action": "bankCredit.tagMember",
+      "roles": [
+        "FINANCE_MANAGER"
+      ]
+    },
+    {
+      "action": "lodgement.verify",
+      "roles": [
+        "FINANCE_MANAGER"
+      ]
+    },
+    {
+      "action": "bankDebit.match",
+      "roles": [
+        "FINANCE_MANAGER"
+      ]
+    },
+    {
+      "action": "lodgement.record",
+      "roles": [
+        "CASHIER"
+      ]
+    },
+    {
+      "action": "bankLineEntry.record",
+      "roles": [
+        "CASHIER"
+      ]
+    },
+    {
+      "action": "bankLineEntry.verify",
+      "roles": [
+        "FINANCE_MANAGER"
+      ]
+    },
+    {
+      "action": "reconciliation.run",
+      "roles": [
+        "FINANCE_MANAGER"
+      ]
+    },
+    {
+      "action": "exception.review",
+      "roles": [
+        "FINANCE_MANAGER"
+      ]
+    },
+    {
+      "action": "exception.close",
+      "roles": [
+        "GMD"
+      ]
+    },
+    {
+      "action": "month.close",
+      "roles": [
+        "FINANCE_MANAGER"
+      ]
+    },
+    {
+      "action": "refund.captureRequest",
+      "roles": [
+        "LOAN_OFFICER"
+      ]
+    },
+    {
+      "action": "refund.approve",
+      "roles": [
+        "MANAGEMENT"
+      ]
+    },
+    {
+      "action": "voucher.refund.prepare",
+      "roles": [
+        "CASHIER"
+      ]
+    },
+    {
+      "action": "voucher.refund.verify",
+      "roles": [
+        "FINANCE_MANAGER"
+      ]
+    },
+    {
+      "action": "credit.read",
+      "roles": [
+        "TREASURER",
+        "FINANCE_MANAGER",
+        "CASHIER",
+        "LOAN_OFFICER",
+        "MANAGEMENT",
+        "GMD",
+        "AUDITOR"
+      ]
+    },
+    {
+      "action": "reports.read",
+      "roles": [
+        "TREASURER",
+        "FINANCE_MANAGER",
+        "MANAGEMENT",
+        "GMD",
+        "AUDITOR"
+      ]
+    },
+    {
+      "action": "ledger.export",
+      "roles": [
+        "AUDITOR"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,469 @@
+<title>Dommus Full Walkthrough</title>
+<style>
+:root { --bg:#f6f7fb; --surface:#fff; --ink:#231f20; --muted:#5b5f6e; --line:#dfe2ec; --accent:#3d54a4; --accent-soft:#e8ecf8; --ok:#00753a; --ok-soft:#e3f3ea; --bad:#b8141b; --bad-soft:#fbe9ea; --warn:#8a5a00; --warn-soft:#fdf2dc; --mono:"JetBrains Mono",ui-monospace,Consolas,monospace; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#12141b; --surface:#1b1e28; --ink:#eceef5; --muted:#a2a7b8; --line:#2e3242; --accent:#8fa2ea; --accent-soft:#232a45; --ok:#5cc98d; --ok-soft:#173326; --bad:#f08a8f; --bad-soft:#3a1c1f; --warn:#e7b85a; --warn-soft:#352a12; color-scheme:dark } }
+:root[data-theme="dark"] { --bg:#12141b; --surface:#1b1e28; --ink:#eceef5; --muted:#a2a7b8; --line:#2e3242; --accent:#8fa2ea; --accent-soft:#232a45; --ok:#5cc98d; --ok-soft:#173326; --bad:#f08a8f; --bad-soft:#3a1c1f; --warn:#e7b85a; --warn-soft:#352a12; color-scheme:dark }
+body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.55 "Segoe UI",system-ui,sans-serif; }
+.wrap { max-width:960px; margin:0 auto; padding:24px max(16px,env(safe-area-inset-left)) 64px; display:flex; flex-direction:column; gap:28px; }
+h1 { font-size:clamp(24px,4vw,32px); margin:0; } h2 { font-size:20px; margin:0; } p { margin:0; }
+code { font-family:var(--mono); font-size:.85em; background:var(--accent-soft); padding:1px 5px; border-radius:4px; overflow-wrap:anywhere; }
+a { color:var(--accent); }
+.bar { position:sticky; top:0; z-index:5; background:var(--surface); border-bottom:1px solid var(--line); }
+.bar-in { max-width:960px; margin:0 auto; padding:10px 16px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+.meter { flex:1 1 160px; height:8px; background:var(--line); border-radius:99px; overflow:hidden; } .meter i { display:block; height:100%; width:0; background:var(--accent); }
+.count { font:600 13px var(--mono); } select, button { font:inherit; font-size:13px; padding:4px 8px; border-radius:6px; border:1px solid var(--line); background:var(--bg); color:var(--ink); }
+.next { flex-basis:100%; font-size:13px; color:var(--muted); }
+.panel { background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:14px 16px; display:flex; flex-direction:column; gap:8px; }
+.panel ul, .panel ol { margin:0; padding-left:20px; display:grid; gap:4px; }
+.phase { display:flex; flex-direction:column; gap:10px; } .pn { color:var(--accent); font-size:13px; text-transform:uppercase; letter-spacing:.06em; margin-right:6px; }
+.intro { color:var(--muted); }
+.steps { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; }
+.step { display:grid; grid-template-columns:26px 1fr; gap:10px; background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
+.step.hide { display:none; } .step.done { opacity:.6; } .tick { width:18px; height:18px; margin-top:3px; accent-color:var(--accent); }
+.body { min-width:0; display:flex; flex-direction:column; gap:6px; } .top { display:flex; gap:8px; align-items:baseline; flex-wrap:wrap; }
+.num { font:700 13px var(--mono); color:var(--accent); } .who { font-weight:700; }
+.tag { font-size:11px; padding:1px 8px; border-radius:99px; } .tag.ok { background:var(--ok-soft); color:var(--ok); } .tag.scr { background:var(--accent-soft); color:var(--accent); } .tag.perm { background:var(--bad-soft); color:var(--bad); }
+.where { color:var(--muted); font-size:13px; } .body ol { margin:0; padding-left:20px; display:grid; gap:3px; font-size:14px; }
+.fact { border-radius:8px; padding:6px 10px; font-size:13.5px; } .fact span { display:block; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; }
+.exp { background:var(--ok-soft); } .try { background:var(--bad-soft); } .why { background:var(--warn-soft); }
+.covers { font-size:12px; color:var(--muted); }
+.scroll { overflow-x:auto; border:1px solid var(--line); border-radius:10px; background:var(--surface); }
+table { border-collapse:collapse; width:100%; font-size:13px; } th, td { text-align:left; padding:5px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+tr.no td:first-child code { background:var(--bad-soft); } .gap { color:var(--bad); font-weight:600; }
+.sum { display:flex; gap:10px; flex-wrap:wrap; } .sum div { background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:8px 12px; font:600 14px var(--mono); }
+details summary { cursor:pointer; font-weight:700; }
+</style>
+<div class="bar"><div class="bar-in">
+  <span class="count" id="count">0 / 0</span><div class="meter"><i id="meter"></i></div>
+  <label>Show <select id="role"><option value="">every role</option><option value="YOU">You (setup)</option><option value="ADMIN">Admin</option><option value="SECRETARY">Secretary</option><option value="LOAN_OFFICER">Loan Officer</option><option value="CASHIER">Cashier</option><option value="TREASURER">Treasurer</option><option value="FINANCE_MANAGER">Finance Manager</option><option value="MANAGEMENT">Management</option><option value="AUDITOR">Auditor</option><option value="GMD">GMD</option><option value="MEMBER">Members</option></select></label>
+  <button type="button" id="clear">Clear ticks</button>
+  <div class="next" id="next"></div>
+</div></div>
+<main class="wrap">
+  <div><h1>Full walkthrough: from an empty system to every action</h1>
+  <p class="intro">Set the portal up from nothing, then use every part of it. Each step says who, where, what to enter and what you should see. Tick a step when it matches; ticks stay in this browser. Steps marked <b>figures rehearsed</b> were run through the app's own functions on an empty database first; <b>click through</b> steps need a person (passwords, the authenticator app, SMS codes) and were written from the screens. Phases 1 to 3 are ready; the rest are being written.</p></div>
+
+  <section class="panel" id="env"><h2>The environment</h2>
+    <ul>
+      <li>Everything runs on <b>http://localhost:3400</b> against an empty Neon branch, <code>walkthrough</code>, in the staging project. Never staging's demo data, never the live site.</li>
+      <li>Start: <code>node scripts/demo/walkthrough-dev.mjs</code> in the <code>dommus-negotii</code> folder. Stop the normal dev server first (both use the <code>.next</code> folder).</li>
+      <li>It runs in staging mode: no real SMS or email. Every message (invitation links, codes, staff password links) is in <b>Administration → Staging outbox</b> once the Admin exists; before that, in the terminal.</li>
+      <li>The first Admin's setup token is <code>WALK_SETUP_TOKEN</code> in <code>.env.walkthrough.local</code> (git-ignored).</li>
+      <li>Files: <code>docs/launch-files</code> (L…, documents/D…, ID-…), <code>docs/demo-files</code> (6-, 7-) and <code>docs/walkthrough/files</code> (W…).</li>
+      <li><b>Start again</b> from nothing: empty the branch and rerun every migration (ask Claude, or follow <code>docs/walkthrough/README.md</code>). Uploaded files in <code>.evidence-store-walkthrough</code> can simply be deleted.</li>
+      <li><b>When you're finished</b>: delete the <code>walkthrough</code> branch in the Neon console (staging project → Branches), and <code>.env.walkthrough.local</code>.</li>
+    </ul>
+  </section>
+
+  <section class="phase" id="p1"><h2><span class="pn">Phase 1</span> Set up the app</h2><p class="intro">From an empty database to a working office: the first Admin, every staff role, payroll source, bank account and the settings the money depends on.</p><ol class="steps"><li class="step" id="s-1.1" data-roles="YOU">
+  <input type="checkbox" class="tick" data-id="1.1" aria-label="Done: step 1.1">
+  <div class="body">
+    <div class="top"><span class="num">1.1</span><span class="who">You</span><span class="tag scr">click through</span></div>
+    <p class="where">A terminal in the dommus-negotii folder; then a browser</p>
+    <ol><li>Run node scripts/demo/walkthrough-dev.mjs (or start “walkthrough” in the browser pane).</li><li>Open http://localhost:3400, then http://localhost:3400/api/v1/health.</li></ol>
+    <p class="fact exp"><span>Expect</span>A yellow “STAGING — test data only” banner and the sign-in page. The health page answers {&quot;status&quot;:&quot;ok&quot;,…}.</p>
+    
+    
+    <p class="covers">Covers: <code>/</code> <code>/sign-in</code> <code>/api/v1/health</code></p>
+  </div>
+</li><li class="step" id="s-1.2" data-roles="YOU ADMIN">
+  <input type="checkbox" class="tick" data-id="1.2" aria-label="Done: step 1.2">
+  <div class="body">
+    <div class="top"><span class="num">1.2</span><span class="who">You, becoming the first Admin</span><span class="tag perm">permanent</span><span class="tag scr">click through</span></div>
+    <p class="where">http://localhost:3400/setup</p>
+    <ol><li>Setup token: the WALK_SETUP_TOKEN value in .env.walkthrough.local.</li><li>Full name Ada Admin, email admin@walkthrough.test, a password of at least 10 characters. Press Create Admin.</li></ol>
+    <p class="fact exp"><span>Expect</span>The Admin exists; you're sent to sign in.</p>
+    <p class="fact try"><span>Try to break it</span>Use a wrong token first: refused. After it works, open /setup again: it no longer offers the form (it works once, while no Admin exists).</p>
+    
+    <p class="covers">Covers: <code>/setup</code> <code>/setup#createFirstAdmin</code></p>
+  </div>
+</li><li class="step" id="s-1.3" data-roles="ADMIN">
+  <input type="checkbox" class="tick" data-id="1.3" aria-label="Done: step 1.3">
+  <div class="body">
+    <div class="top"><span class="num">1.3</span><span class="who">Admin</span><span class="tag scr">click through</span></div>
+    <p class="where">Sign in (Staff tab) → Set up two-factor login</p>
+    <ol><li>Sign in as admin@walkthrough.test. Scan the QR code with an authenticator app (Google or Microsoft Authenticator) and type the 6-digit code.</li><li>Sign out and in again.</li></ol>
+    <p class="fact exp"><span>Expect</span>The second sign-in asks for the authenticator code, then shows Staff home. Every staff login works this way.</p>
+    <p class="fact try"><span>Try to break it</span>Type an old code: refused.</p>
+    
+    <p class="covers">Covers: <code>/two-factor/setup</code> <code>/two-factor</code> <code>/staff</code></p>
+  </div>
+</li><li class="step" id="s-1.4" data-roles="ADMIN">
+  <input type="checkbox" class="tick" data-id="1.4" aria-label="Done: step 1.4">
+  <div class="body">
+    <div class="top"><span class="num">1.4</span><span class="who">Admin</span><span class="tag scr">click through</span></div>
+    <p class="where">Administration → Users &amp; roles → Add a staff member</p>
+    <ol><li>Add, one at a time (full name, email): Sade Secretary sec@walkthrough.test · Lanre Loanofficer lo@walkthrough.test · Chika Cashier cashier@walkthrough.test · Tade Treasurer treasurer@walkthrough.test · Fola Finance fm@walkthrough.test · Musa Management mgmt@walkthrough.test · Aisha Auditor auditor@walkthrough.test · Gbenga GMD gmd@walkthrough.test.</li><li>Give each one their role with “Add role…”: SECRETARY, LOAN_OFFICER, CASHIER, TREASURER, FINANCE_MANAGER, MANAGEMENT, AUDITOR, GMD.</li></ol>
+    <p class="fact exp"><span>Expect</span>Eight staff, one role each. Each gets a “set your password” email in the Staging outbox (link valid 1 hour).</p>
+    <p class="fact try"><span>Try to break it</span>Look for the × beside your own ADMIN role: there is none, so an Admin can't lock themselves out.</p>
+    
+    <p class="covers">Covers: <code>/staff/admin/users</code> <code>/staff/admin/users#createStaffAction</code> <code>/staff/admin/users#assignRoleAction</code></p>
+  </div>
+</li><li class="step" id="s-1.5" data-roles="ADMIN SECRETARY LOAN_OFFICER CASHIER TREASURER FINANCE_MANAGER MANAGEMENT AUDITOR GMD">
+  <input type="checkbox" class="tick" data-id="1.5" aria-label="Done: step 1.5">
+  <div class="body">
+    <div class="top"><span class="num">1.5</span><span class="who">Each new staff member</span><span class="tag scr">click through</span></div>
+    <p class="where">Admin: Staging outbox → the email's link; then the staff member, in their own browser window</p>
+    <ol><li>Open the link, choose a password, sign in, set up the authenticator.</li><li>Use a separate browser profile or private window per person, so several can stay signed in.</li></ol>
+    <p class="fact exp"><span>Expect</span>Each lands on Staff home with only their role's menu (see the testing guide's actor cards).</p>
+    <p class="fact try"><span>Try to break it</span>An expired link: the Admin presses “Send password link” for that person, and the new link works.</p>
+    
+    <p class="covers">Covers: <code>/staff/admin/outbox</code> <code>/reset-password</code> <code>/staff/admin/users#resendLinkAction</code></p>
+  </div>
+</li><li class="step" id="s-1.6" data-roles="ADMIN">
+  <input type="checkbox" class="tick" data-id="1.6" aria-label="Done: step 1.6">
+  <div class="body">
+    <div class="top"><span class="num">1.6</span><span class="who">Admin</span><span class="tag scr">click through</span></div>
+    <p class="where">Users &amp; roles</p>
+    <ol><li>Add Tolu Temp, temp@walkthrough.test; give CASHIER; remove it with ×.</li><li>Deactivate Tolu, then Reactivate, then Deactivate again.</li></ol>
+    <p class="fact exp"><span>Expect</span>Each change shows at once and is in the audit trail.</p>
+    <p class="fact try"><span>Try to break it</span>Sign in as Tolu while deactivated: refused.</p>
+    
+    <p class="covers">Covers: <code>/staff/admin/users#revokeRoleAction</code> <code>/staff/admin/users#deactivateAction</code> <code>/staff/admin/users#reactivateAction</code></p>
+  </div>
+</li><li class="step" id="s-1.7" data-roles="ADMIN">
+  <input type="checkbox" class="tick" data-id="1.7" aria-label="Done: step 1.7">
+  <div class="body">
+    <div class="top"><span class="num">1.7</span><span class="who">Admin</span><span class="tag ok">figures rehearsed</span></div>
+    <p class="where">Administration → Remittance sources → Add a source</p>
+    <ol><li>Code LAUNCH-PAYROLL, name Launch University payroll. Add.</li><li>Code TEMP-SOURCE, name Temporary source. Add, then switch it off.</li></ol>
+    <p class="fact exp"><span>Expect</span>LAUNCH-PAYROLL active; TEMP-SOURCE inactive.</p>
+    <p class="fact try"><span>Try to break it</span>Add LAUNCH-PAYROLL again: “A source with code LAUNCH-PAYROLL already exists.”</p>
+    
+    <p class="covers">Covers: <code>/staff/admin/sources</code> <code>/staff/admin/sources#createSourceAction</code> <code>/staff/admin/sources#toggleSourceAction</code></p>
+  </div>
+</li><li class="step" id="s-1.8" data-roles="ADMIN">
+  <input type="checkbox" class="tick" data-id="1.8" aria-label="Done: step 1.8">
+  <div class="body">
+    <div class="top"><span class="num">1.8</span><span class="who">Admin</span><span class="tag ok">figures rehearsed</span></div>
+    <p class="where">Administration → Bank accounts → Add an account</p>
+    <ol><li>Bank Union Bank (launch), account name MOAUM Credit Super Store, number 3099100001. Add account.</li><li>Bank Spare Bank, same name, 3099100002. Add, then switch it off.</li></ol>
+    <p class="fact exp"><span>Expect</span>Union Bank (launch) active; Spare Bank inactive.</p>
+    
+    <p class="fact why"><span>Why</span>An active account with no opening balance would block every month-end reconciliation.</p>
+    <p class="covers">Covers: <code>/staff/admin/bank-accounts</code> <code>/staff/admin/bank-accounts#createBankAccountAction</code> <code>/staff/admin/bank-accounts#toggleBankAccountAction</code></p>
+  </div>
+</li><li class="step" id="s-1.9" data-roles="ADMIN MANAGEMENT">
+  <input type="checkbox" class="tick" data-id="1.9" aria-label="Done: step 1.9">
+  <div class="body">
+    <div class="top"><span class="num">1.9</span><span class="who">Admin → Management</span><span class="tag perm">permanent</span><span class="tag ok">figures rehearsed</span></div>
+    <p class="where">Administration → Settings → Go-live date</p>
+    <ol><li>Admin: New value 2026-10-01, Effective from today, Reason “Launch: the portal goes live on 1 October 2026”. Send for approval.</li><li>Management: Settings → the proposal → Approve.</li></ol>
+    <p class="fact exp"><span>Expect</span>Go-live date reads 2026-10-01.</p>
+    <p class="fact try"><span>Try to break it</span>Admin: approve your own proposal: “You can't approve your own proposal.”</p>
+    
+    <p class="covers">Covers: <code>/staff/admin/settings</code> <code>/staff/admin/settings#proposeChangeAction</code> <code>/staff/admin/settings#approveChangeAction</code></p>
+  </div>
+</li><li class="step" id="s-1.10" data-roles="ADMIN MANAGEMENT">
+  <input type="checkbox" class="tick" data-id="1.10" aria-label="Done: step 1.10">
+  <div class="body">
+    <div class="top"><span class="num">1.10</span><span class="who">Admin → Management</span><span class="tag ok">figures rehearsed</span></div>
+    <p class="where">Settings → Interest rate</p>
+    <ol><li>Admin: propose 8, effective a date about six weeks ahead, reason “Walkthrough: a proposal to withdraw”. Then Withdraw it.</li><li>Admin: propose 8 again, reason “Walkthrough: a proposal to reject”. Management: reject it, reason “Walkthrough check only”.</li></ol>
+    <p class="fact exp"><span>Expect</span>Both proposals listed under Recent proposals (withdrawn, rejected). The rate stays 7.5% a month.</p>
+    
+    
+    <p class="covers">Covers: <code>/staff/admin/settings#withdrawChangeAction</code> <code>/staff/admin/settings#rejectChangeAction</code></p>
+  </div>
+</li><li class="step" id="s-1.11" data-roles="ADMIN">
+  <input type="checkbox" class="tick" data-id="1.11" aria-label="Done: step 1.11">
+  <div class="body">
+    <div class="top"><span class="num">1.11</span><span class="who">Admin</span><span class="tag scr">click through</span></div>
+    <p class="where">Settings → Operational settings → Reminder before an instalment is due</p>
+    <ol><li>Change it from 5 to 7 days, save; then back to 5.</li></ol>
+    <p class="fact exp"><span>Expect</span>Saved at once, no approval needed (operational, not financial).</p>
+    <p class="fact try"><span>Try to break it</span>Type 20: refused, the range is 1 to 14 days.</p>
+    
+    <p class="covers">Covers: <code>/staff/admin/settings#changeSettingAction</code></p>
+  </div>
+</li><li class="step" id="s-1.12" data-roles="ADMIN LOAN_OFFICER">
+  <input type="checkbox" class="tick" data-id="1.12" aria-label="Done: step 1.12">
+  <div class="body">
+    <div class="top"><span class="num">1.12</span><span class="who">Admin → Loan Officer</span><span class="tag scr">click through</span></div>
+    <p class="where">Administration → Modules</p>
+    <ol><li>Set CREDIT to Degraded, reason “Walkthrough: banner check”. Open http://localhost:3400/api/v1/modules/CREDIT/status.</li><li>Set it to Offline. As the Loan Officer, try any action (for example adding a payroll staff number in phase 2).</li><li>Set it back to Live.</li></ol>
+    <p class="fact exp"><span>Expect</span>Degraded shows a banner on staff pages and the status page says DEGRADED; Offline refuses every Credit action but pages stay readable; Live clears it.</p>
+    
+    
+    <p class="covers">Covers: <code>/staff/admin/modules</code> <code>/staff/admin/modules#setModuleStatusAction</code> <code>/api/v1/modules/[code]/status</code></p>
+  </div>
+</li><li class="step" id="s-1.13" data-roles="ADMIN">
+  <input type="checkbox" class="tick" data-id="1.13" aria-label="Done: step 1.13">
+  <div class="body">
+    <div class="top"><span class="num">1.13</span><span class="who">Admin</span><span class="tag scr">click through</span></div>
+    <p class="where">Administration → Jobs</p>
+    <ol><li>Press Run now on each job; read Recent runs.</li></ol>
+    <p class="fact exp"><span>Expect</span>Each run is listed with its result; nothing to do yet on an empty system.</p>
+    <p class="fact try"><span>Try to break it</span>Open /api/v1/jobs/run in the browser: refused without the cron secret.</p>
+    
+    <p class="covers">Covers: <code>/staff/admin/jobs</code> <code>/staff/admin/jobs#runJobAction</code> <code>/api/v1/jobs/run</code></p>
+  </div>
+</li><li class="step" id="s-1.14" data-roles="SECRETARY LOAN_OFFICER CASHIER TREASURER FINANCE_MANAGER MANAGEMENT AUDITOR GMD ADMIN">
+  <input type="checkbox" class="tick" data-id="1.14" aria-label="Done: step 1.14">
+  <div class="body">
+    <div class="top"><span class="num">1.14</span><span class="who">Any staff member</span><span class="tag scr">click through</span></div>
+    <p class="where">My account</p>
+    <ol><li>Read Details and Where you're signed in; set “Send my status messages by” to Email and save.</li></ol>
+    <p class="fact exp"><span>Expect</span>Saved; sessions listed with their devices.</p>
+    
+    
+    <p class="covers">Covers: <code>/staff/account</code> <code>/#setPreferredChannelAction</code></p>
+  </div>
+</li><li class="step" id="s-1.15" data-roles="AUDITOR">
+  <input type="checkbox" class="tick" data-id="1.15" aria-label="Done: step 1.15">
+  <div class="body">
+    <div class="top"><span class="num">1.15</span><span class="who">Auditor</span><span class="tag scr">click through</span></div>
+    <p class="where">Records → Audit trail</p>
+    <ol><li>Filter by the Admin; then Export to Excel.</li></ol>
+    <p class="fact exp"><span>Expect</span>Every step of this phase is listed with who and when; the export is itself audited.</p>
+    
+    
+    <p class="covers">Covers: <code>/staff/audit</code> <code>/api/v1/audit/export</code></p>
+  </div>
+</li></ol></section><section class="phase" id="p2"><h2><span class="pn">Phase 2</span> Members in</h2><p class="intro">Every way a member arrives: imported from MOAUM's list, invited one by one or from a list, registered and activated or declined; and how they look after their own details.</p><ol class="steps"><li class="step" id="s-2.1" data-roles="ADMIN">
+  <input type="checkbox" class="tick" data-id="2.1" aria-label="Done: step 2.1">
+  <div class="body">
+    <div class="top"><span class="num">2.1</span><span class="who">Admin</span><span class="tag perm">permanent</span><span class="tag ok">figures rehearsed</span></div>
+    <p class="where">Administration → Import members</p>
+    <ol><li>Download the template (Excel).</li><li>Upload docs/launch-files/L1-members.csv, read the dry run, press Import.</li></ol>
+    <p class="fact exp"><span>Expect</span>5 valid rows, then 5 ACTIVE members: MOAUM/0001 Dauda Musa (LP1004), MOAUM/0002 Kelechi Obi (LP1005), MOAUM/0003 Funmi Adeyemi (LP1006), MOAUM/0004 Gabriel Ikpa (LP1007), MOAUM/0005 Hauwa Bello (LP1008). Five “set up your login” SMS in the Staging outbox.</p>
+    <p class="fact try"><span>Try to break it</span>Import the same file again: every row refused, already a member.</p>
+    
+    <p class="covers">Covers: <code>/staff/admin/import-members</code> <code>/staff/admin/import-members#previewMemberImportAction</code> <code>/staff/admin/import-members#commitMemberImportAction</code> <code>/api/v1/templates/[file]</code></p>
+  </div>
+</li><li class="step" id="s-2.2" data-roles="MEMBER">
+  <input type="checkbox" class="tick" data-id="2.2" aria-label="Done: step 2.2">
+  <div class="body">
+    <div class="top"><span class="num">2.2</span><span class="who">Member: Kelechi Obi</span><span class="tag scr">click through</span></div>
+    <p class="where">Staging outbox → his SMS link, in a private window</p>
+    <ol><li>Upload docs/launch-files/documents/ID-kelechi.jpg, choose a password, tick the notice, continue.</li><li>Enter the code from the second SMS in the outbox.</li></ol>
+    <p class="fact exp"><span>Expect</span>He signs in on the Member tab with 08035131035; Home shows MOAUM/0002 and PIN LP1005.</p>
+    <p class="fact try"><span>Try to break it</span>A very common password: refused before any code is sent.</p>
+    
+    <p class="covers">Covers: <code>/join/[token]</code> <code>/join/[token]#beginScanUploadAction</code> <code>/join/[token]#finishScanUploadAction</code> <code>/join/[token]#checkPasswordAction</code> <code>/join/[token]#requestCodeAction</code> <code>/join/[token]#activateAction</code> <code>/member</code></p>
+  </div>
+</li><li class="step" id="s-2.3" data-roles="MEMBER">
+  <input type="checkbox" class="tick" data-id="2.3" aria-label="Done: step 2.3">
+  <div class="body">
+    <div class="top"><span class="num">2.3</span><span class="who">Member: Dauda Musa</span><span class="tag scr">click through</span></div>
+    <p class="where">His SMS link, private window</p>
+    <ol><li>Same as 2.2 with ID-dauda.jpg; on the code step press “Send a new code by SMS” and use the newer code.</li></ol>
+    <p class="fact exp"><span>Expect</span>Signed in; the first code no longer works.</p>
+    
+    
+    <p class="covers">Covers: <code>/join/[token]#requestCodeAction</code></p>
+  </div>
+</li><li class="step" id="s-2.4" data-roles="LOAN_OFFICER MEMBER">
+  <input type="checkbox" class="tick" data-id="2.4" aria-label="Done: step 2.4">
+  <div class="body">
+    <div class="top"><span class="num">2.4</span><span class="who">Loan Officer → Funmi Adeyemi</span><span class="tag scr">click through</span></div>
+    <p class="where">Members → Funmi Adeyemi → Sign-in link</p>
+    <ol><li>Make a sign-in link; open it in a private window; set a password and tick the notice.</li></ol>
+    <p class="fact exp"><span>Expect</span>She signs in with 08091690829 without any SMS code; her set-up SMS no longer works.</p>
+    <p class="fact try"><span>Try to break it</span>Open the link again: “expired or was already used”.</p>
+    
+    <p class="covers">Covers: <code>/staff/members/[id]</code> <code>/staff/members#issueSignInLinkAction</code> <code>/access/[token]</code> <code>/access/[token]#setPasswordFromLinkAction</code></p>
+  </div>
+</li><li class="step" id="s-2.5" data-roles="SECRETARY">
+  <input type="checkbox" class="tick" data-id="2.5" aria-label="Done: step 2.5">
+  <div class="body">
+    <div class="top"><span class="num">2.5</span><span class="who">Secretary</span><span class="tag scr">click through</span></div>
+    <p class="where">Members → Invitations</p>
+    <ol><li>Invite Peace Agada, 08061230001, email peace@walkthrough.test, source LAUNCH-PAYROLL.</li><li>Press Resend on her invitation.</li></ol>
+    <p class="fact exp"><span>Expect</span>Two SMS and two emails to her in the outbox; only the newest link works.</p>
+    
+    
+    <p class="covers">Covers: <code>/staff/members/invitations</code> <code>/staff/members/invitations#sendInvitationAction</code> <code>/staff/members/invitations#resendInvitationAction</code></p>
+  </div>
+</li><li class="step" id="s-2.6" data-roles="MEMBER">
+  <input type="checkbox" class="tick" data-id="2.6" aria-label="Done: step 2.6">
+  <div class="body">
+    <div class="top"><span class="num">2.6</span><span class="who">Applicant: Peace Agada</span><span class="tag scr">click through</span></div>
+    <p class="where">The newest link, private window</p>
+    <ol><li>Fill the form, upload docs/launch-files/documents/ID-applicant.jpg, choose LAUNCH-PAYROLL, tick the notice.</li><li>On the code step press “Send it by email instead” and use the code from the email.</li></ol>
+    <p class="fact exp"><span>Expect</span>Registered and waiting for review; her “registration received” message gives her MOAUM number (MOAUM/0006).</p>
+    <p class="fact try"><span>Try to break it</span>Open the first link: not valid any more.</p>
+    
+    <p class="covers">Covers: <code>/join/[token]#checkDetailsAction</code> <code>/join/[token]#registerAction</code></p>
+  </div>
+</li><li class="step" id="s-2.7" data-roles="LOAN_OFFICER">
+  <input type="checkbox" class="tick" data-id="2.7" aria-label="Done: step 2.7">
+  <div class="body">
+    <div class="top"><span class="num">2.7</span><span class="who">Loan Officer</span><span class="tag scr">click through</span></div>
+    <p class="where">Members → Peace Agada</p>
+    <ol><li>Payroll staff number LP1009 → save → Activate.</li></ol>
+    <p class="fact exp"><span>Expect</span>ACTIVE; her welcome message names MOAUM/0006.</p>
+    <p class="fact try"><span>Try to break it</span>Activate before saving the staff number: refused.</p>
+    
+    <p class="covers">Covers: <code>/staff/members</code> <code>/staff/members#setPayrollStaffNoAction</code> <code>/staff/members#activateMemberAction</code></p>
+  </div>
+</li><li class="step" id="s-2.8" data-roles="SECRETARY MEMBER LOAN_OFFICER">
+  <input type="checkbox" class="tick" data-id="2.8" aria-label="Done: step 2.8">
+  <div class="body">
+    <div class="top"><span class="num">2.8</span><span class="who">Secretary → applicant → Loan Officer</span><span class="tag scr">click through</span></div>
+    <p class="where">Invitations; the link; Members</p>
+    <ol><li>Invite Sam Ochoga, 08061230002, LAUNCH-PAYROLL. He registers with docs/demo-files/7-sample-id-card.jpg (not used anywhere else in this walkthrough).</li><li>Loan Officer: Decline, reason “ID card doesn't match the applicant”.</li></ol>
+    <p class="fact exp"><span>Expect</span>Sam (MOAUM/0007) is DECLINED; signing in, he sees the reason.</p>
+    
+    
+    <p class="covers">Covers: <code>/staff/members#declineMemberAction</code></p>
+  </div>
+</li><li class="step" id="s-2.9" data-roles="SECRETARY">
+  <input type="checkbox" class="tick" data-id="2.9" aria-label="Done: step 2.9">
+  <div class="body">
+    <div class="top"><span class="num">2.9</span><span class="who">Secretary</span><span class="tag scr">click through</span></div>
+    <p class="where">Invitations → upload a list</p>
+    <ol><li>Upload docs/walkthrough/files/W1-invitations.csv; read the preview; send.</li><li>Revoke Terna Akaa's invitation.</li></ol>
+    <p class="fact exp"><span>Expect</span>Terna and Mary invited (Mary also by email); Bad Phone skipped with its reason. Terna's link stops working.</p>
+    
+    
+    <p class="covers">Covers: <code>/staff/members/invitations#previewBulkInvitationsAction</code> <code>/staff/members/invitations#sendBulkInvitationsAction</code> <code>/staff/members/invitations#revokeInvitationAction</code></p>
+  </div>
+</li><li class="step" id="s-2.10" data-roles="MEMBER LOAN_OFFICER">
+  <input type="checkbox" class="tick" data-id="2.10" aria-label="Done: step 2.10">
+  <div class="body">
+    <div class="top"><span class="num">2.10</span><span class="who">Kelechi Obi → Loan Officer</span><span class="tag scr">click through</span></div>
+    <p class="where">Member: My details; staff: Members → Profile changes</p>
+    <ol><li>Kelechi: change his address and his phone to 08061239999; “Text a code to the new number”, enter it from the outbox; send. Loan Officer: approve.</li><li>Kelechi: ask to change his next of kin and attach a new ID scan: a photo you take now (any JPG not uploaded before; a file already used for another record is flagged as duplicate evidence). Loan Officer: reject, reason “Bring the original card”.</li><li>Kelechi: send a small change and withdraw it.</li></ol>
+    <p class="fact exp"><span>Expect</span>His record and login take the new phone only after approval (he now signs in with 08061239999); the rejection reason shows on his page; the withdrawn request is listed as withdrawn.</p>
+    
+    
+    <p class="covers">Covers: <code>/member/profile</code> <code>/member/profile#sendPhoneCodeAction</code> <code>/member/profile#requestChangeAction</code> <code>/member/profile#beginMemberUploadAction</code> <code>/member/profile#finishMemberUploadAction</code> <code>/member/profile#withdrawChangeAction</code> <code>/staff/members/profile-changes</code> <code>/staff/members/profile-changes#approveProfileChangeAction</code> <code>/staff/members/profile-changes#rejectProfileChangeAction</code></p>
+  </div>
+</li><li class="step" id="s-2.11" data-roles="MEMBER">
+  <input type="checkbox" class="tick" data-id="2.11" aria-label="Done: step 2.11">
+  <div class="body">
+    <div class="top"><span class="num">2.11</span><span class="who">Member: Peace Agada</span><span class="tag scr">click through</span></div>
+    <p class="where">My details</p>
+    <ol><li>Set “Send my messages and codes by” to Email; save.</li><li>Download “a copy of my data” as PDF and as JSON.</li></ol>
+    <p class="fact exp"><span>Expect</span>Saved; both files list her details; each download is in the audit trail.</p>
+    
+    
+    <p class="covers">Covers: <code>/api/v1/me/data-copy</code></p>
+  </div>
+</li><li class="step" id="s-2.12" data-roles="MEMBER">
+  <input type="checkbox" class="tick" data-id="2.12" aria-label="Done: step 2.12">
+  <div class="body">
+    <div class="top"><span class="num">2.12</span><span class="who">Member: Dauda Musa</span><span class="tag scr">click through</span></div>
+    <p class="where">Sign in → Forgot your password?</p>
+    <ol><li>Type 08072756068; on the code screen press “Send a new code by SMS”; use the code from the outbox and set a new password.</li></ol>
+    <p class="fact exp"><span>Expect</span>He signs in with the new password.</p>
+    <p class="fact try"><span>Try to break it</span>A wrong code: refused.</p>
+    
+    <p class="covers">Covers: <code>/forgot-password</code> <code>/forgot-password#resetByPhoneAction</code> <code>/#resendCodeAction</code></p>
+  </div>
+</li><li class="step" id="s-2.13" data-roles="LOAN_OFFICER SECRETARY">
+  <input type="checkbox" class="tick" data-id="2.13" aria-label="Done: step 2.13">
+  <div class="body">
+    <div class="top"><span class="num">2.13</span><span class="who">Loan Officer, then Secretary</span><span class="tag scr">click through</span></div>
+    <p class="where">Members</p>
+    <ol><li>Loan Officer: read the list (7 members so far plus Sam declined) and open Gabriel Ikpa (not set up yet).</li><li>Secretary: the same list.</li></ol>
+    <p class="fact exp"><span>Expect</span>The Secretary sees no addresses, next of kin or ID scans.</p>
+    
+    
+    
+  </div>
+</li></ol></section><section class="phase" id="p3"><h2><span class="pn">Phase 3</span> Opening position</h2><p class="intro">What MOAUM holds and is owed on the go-live date: the bank balance, and the loans already running, including a member already behind.</p><ol class="steps"><li class="step" id="s-3.1" data-roles="ADMIN FINANCE_MANAGER">
+  <input type="checkbox" class="tick" data-id="3.1" aria-label="Done: step 3.1">
+  <div class="body">
+    <div class="top"><span class="num">3.1</span><span class="who">Admin → Finance Manager</span><span class="tag perm">permanent</span><span class="tag ok">figures rehearsed</span></div>
+    <p class="where">Money → Bank → Union Bank (launch) → Go-live opening balance</p>
+    <ol><li>Admin: balance date 2026-10-01, ₦2,000,000.00, statement docs/demo-files/6-sample-document.pdf. Save.</li><li>Finance Manager: reject it, reason “Wrong document attached”.</li><li>Admin: save it again with docs/launch-files/documents/D1-bank-confirmation.pdf. Finance Manager: commit.</li></ol>
+    <p class="fact exp"><span>Expect</span>The first is rejected with the reason; the second posts ₦2,000,000.00 as Union Bank's opening balance.</p>
+    <p class="fact try"><span>Try to break it</span>Admin: commit your own: “Someone other than the uploader must commit it.” A balance date of 2026-09-30: “Opening balances are as at the go-live date, 2026-10-01.”</p>
+    
+    <p class="covers">Covers: <code>/staff/bank</code> <code>/staff/bank#uploadOpeningAction</code> <code>/staff/bank#rejectOpeningAction</code> <code>/staff/bank#commitOpeningAction</code></p>
+  </div>
+</li><li class="step" id="s-3.2" data-roles="ADMIN FINANCE_MANAGER">
+  <input type="checkbox" class="tick" data-id="3.2" aria-label="Done: step 3.2">
+  <div class="body">
+    <div class="top"><span class="num">3.2</span><span class="who">Admin → Finance Manager</span><span class="tag perm">permanent</span><span class="tag ok">figures rehearsed</span></div>
+    <p class="where">Loans → Legacy loans → Check a file of loans</p>
+    <ol><li>Admin: payroll source Launch University payroll, go-live date 2026-09-01, total still owed 480,000, 3 loans, file docs/launch-files/L2-legacy-loans.csv. Check. Finance Manager: try to bring it in.</li><li>Admin: check it again with go-live date 2026-10-01. Finance Manager: Bring in.</li></ol>
+    <p class="fact exp"><span>Expect</span>The first is refused: “The file is for go-live 2026-09-01, but the go-live date setting is 2026-10-01.” The second brings in CSS-2026-00001 to 00003 (LEGACY-LP1001 to 1003) and creates Adaeze Okoro, Bem Tyokaa and Comfort Agbo as members (MOAUM/0008 to 0010 if phase 2 was followed). First instalments, all due 2026-11-01: ₦61,250.00, ₦78,000.00, ₦51,750.00.</p>
+    <p class="fact try"><span>Try to break it</span>Admin: bring in your own check: “Someone other than the uploader must commit the legacy loans.”</p>
+    
+    <p class="covers">Covers: <code>/staff/legacy-loans</code> <code>/staff/legacy-loans/[id]</code> <code>/staff/legacy-loans#previewLegacyAction</code> <code>/staff/legacy-loans#commitLegacyAction</code></p>
+  </div>
+</li><li class="step" id="s-3.3" data-roles="ADMIN FINANCE_MANAGER">
+  <input type="checkbox" class="tick" data-id="3.3" aria-label="Done: step 3.3">
+  <div class="body">
+    <div class="top"><span class="num">3.3</span><span class="who">Admin → Finance Manager</span><span class="tag perm">permanent</span><span class="tag ok">figures rehearsed</span></div>
+    <p class="where">Legacy loans → Check a file of loans</p>
+    <ol><li>Admin: Launch University payroll, go-live 2026-10-01, total 100,000, 1 loan, file docs/walkthrough/files/W2-legacy-behind.csv. Check.</li><li>Finance Manager: Bring in.</li></ol>
+    <p class="fact exp"><span>Expect</span>The dry run shows Ifeoma Ade (new member, LP1010) “Behind: ₦20,000.00 + ₦3,000.00 interest” and a first regular instalment of ₦26,000.00 on 2026-11-01. Brought in as CSS-2026-00004 (LEGACY-LP1010).</p>
+    
+    
+    
+  </div>
+</li><li class="step" id="s-3.4" data-roles="LOAN_OFFICER">
+  <input type="checkbox" class="tick" data-id="3.4" aria-label="Done: step 3.4">
+  <div class="body">
+    <div class="top"><span class="num">3.4</span><span class="who">Loan Officer</span><span class="tag ok">figures rehearsed</span></div>
+    <p class="where">Loans → CSS-2026-00004 (Ifeoma Ade)</p>
+    <ol><li>Read “What is left to pay” and the Actual repayment schedule.</li></ol>
+    <p class="fact exp"><span>Expect</span>As on 29 November 2026: “Arrears at go-live” ₦23,000.00 overdue; instalment 1 (2026-11-01) ₦27,500.00 overdue; instalment 2 (2026-12-01) ₦27,500.00 due; next payment ₦78,000.00, of which ₦50,500.00 overdue. Instalment 1 is ₦27,500, not the planned ₦26,000, because the overdue ₦20,000 principal still earns interest until it is paid.</p>
+    
+    <p class="fact why"><span>Why</span>Figures depend on the day: on or after 2 December instalment 2 is overdue too.</p>
+    <p class="covers">Covers: <code>/staff/loans</code> <code>/staff/loans/[id]</code></p>
+  </div>
+</li><li class="step" id="s-3.5" data-roles="MEMBER">
+  <input type="checkbox" class="tick" data-id="3.5" aria-label="Done: step 3.5">
+  <div class="body">
+    <div class="top"><span class="num">3.5</span><span class="who">Member: Adaeze Okoro</span><span class="tag scr">click through</span></div>
+    <p class="where">Staging outbox → her SMS link</p>
+    <ol><li>The page also asks for a home address and next of kin. Fill them, upload docs/launch-files/documents/ID-adaeze.jpg, set a password, enter the code.</li></ol>
+    <p class="fact exp"><span>Expect</span>My details shows her MOAUM number, PIN LP1001 and the details she gave; My loans shows CSS-2026-00001.</p>
+    
+    
+    <p class="covers">Covers: <code>/member/loans</code> <code>/member/loans/[id]</code> <code>/member/history</code></p>
+  </div>
+</li><li class="step" id="s-3.6" data-roles="AUDITOR FINANCE_MANAGER">
+  <input type="checkbox" class="tick" data-id="3.6" aria-label="Done: step 3.6">
+  <div class="body">
+    <div class="top"><span class="num">3.6</span><span class="who">Auditor or Finance Manager</span><span class="tag ok">figures rehearsed</span></div>
+    <p class="where">Records → Reports → Legacy loans and opening balances</p>
+    <ol><li>Open it; download PDF and Excel.</li></ol>
+    <p class="fact exp"><span>Expect</span>4 loans; opening balances ₦580,000.00; behind at go-live ₦23,000.00; outstanding ₦580,000.00; the note gives Union Bank (launch) 3099100001 ₦2,000,000.00 on 2026-10-01.</p>
+    
+    
+    <p class="covers">Covers: <code>/staff/reports</code> <code>/staff/reports/[key]</code> <code>/api/v1/reports/[key]</code></p>
+  </div>
+</li></ol></section>
+  <section class="panel"><h2>Still to come</h2><ul><li id="p4"><b>Phase 4: Loans</b>, being written.</li><li id="p5"><b>Phase 5: Money in</b>, being written.</li><li id="p6"><b>Phase 6: Bank</b>, being written.</li><li id="p7"><b>Phase 7: Refunds</b>, being written.</li><li id="p8"><b>Phase 8: Month end</b>, being written.</li><li id="p9"><b>Phase 9: Communication</b>, being written.</li><li id="p10"><b>Phase 10: Refusals and security</b>, being written.</li></ul></section>
+
+  <section class="panel" id="coverage"><h2>Every action in the app</h2>
+    <p class="intro">Read from the code itself (<code>scripts/demo/export-actions.mts</code>). Each row links to the step that tests it; red rows have no step yet.</p>
+    <div class="sum"><div>Actions 52 / 102</div><div>Pages 36 / 56</div><div>API 7 / 16</div><div>Permissions 25 / 67</div></div>
+    <details open><summary>Actions (buttons and forms)</summary><div class="scroll"><table><thead><tr><th>Action</th><th>Permission</th><th>Step</th></tr></thead><tbody><tr class="yes"><td><code>/access/[token]#setPasswordFromLinkAction</code></td><td>no login needed</td><td><a href="#s-2.4">2.4</a></td></tr><tr class="yes"><td><code>/#resendCodeAction</code></td><td>no login needed</td><td><a href="#s-2.12">2.12</a></td></tr><tr class="yes"><td><code>/forgot-password#resetByPhoneAction</code></td><td>no login needed</td><td><a href="#s-2.12">2.12</a></td></tr><tr class="no"><td><code>/guarantee/[token]#answerGuaranteeAction</code></td><td>no login needed</td><td><span class="gap">not covered yet</span></td></tr><tr class="no"><td><code>/member/credit#requestRefundAction</code></td><td>self.refund.request</td><td><span class="gap">not covered yet</span></td></tr><tr class="no"><td><code>/member/credit#cancelRefundAction</code></td><td>self.refund.request</td><td><span class="gap">not covered yet</span></td></tr><tr class="no"><td><code>/member/loans#beginLoanUploadAction</code></td><td>self.loan.apply</td><td><span class="gap">not covered yet</span></td></tr><tr class="no"><td><code>/member/loans#finishLoanUploadAction</code></td><td>self.loan.apply</td><td><span class="gap">not covered yet</span></td></tr><tr class="no"><td><code>/member/loans#saveApplicationAction</code></td><td>self.loan.apply</td><td><span class="gap">not covered yet</span></td></tr><tr class="no"><td><code>/member/loans#cancelApplicationAction</code></td><td>self.loan.apply</td><td><span class="gap">not covered yet</span></td></tr><tr class="yes"><td><code>/member/profile#beginMemberUploadAction</code></td><td>self.profileChange.request</td><td><a href="#s-2.10">2.10</a></td></tr><tr class="yes"><td><code>/member/profile#finishMemberUploadAction</code></td><td>self.profileChange.request</td><td><a href="#s-2.10">2.10</a></td></tr><tr class="yes"><td><code>/member/profile#sendPhoneCodeAction</code></td><td>self.profileChange.request</td><td><a href="#s-2.10">2.10</a></td></tr><tr class="yes"><td><code>/member/profile#requestChangeAction</code></td><td>self.profileChange.request</td><td><a href="#s-2.10">2.10</a></td></tr><tr class="yes"><td><code>/member/profile#withdrawChangeAction</code></td><td>self.profileChange.request</td><td><a href="#s-2.10">2.10</a></td></tr><tr class="yes"><td><code>/staff/admin/bank-accounts#createBankAccountAction</code></td><td>bankAccounts.manage</td><td><a href="#s-1.8">1.8</a></td></tr><tr class="yes"><td><code>/staff/admin/bank-accounts#toggleBankAccountAction</code></td><td>bankAccounts.manage</td><td><a href="#s-1.8">1.8</a></td></tr><tr class="yes"><td><code>/staff/admin/import-members#previewMemberImportAction</code></td><td>member.import.upload</td><td><a href="#s-2.1">2.1</a></td></tr><tr class="yes"><td><code>/staff/admin/import-members#commitMemberImportAction</code></td><td>member.import.upload</td><td><a href="#s-2.1">2.1</a></td></tr><tr class="yes"><td><code>/staff/admin/jobs#runJobAction</code></td><td>jobs.run</td><td><a href="#s-1.13">1.13</a></td></tr><tr class="yes"><td><code>/staff/admin/modules#setModuleStatusAction</code></td><td>modules.manage</td><td><a href="#s-1.12">1.12</a></td></tr><tr class="yes"><td><code>/staff/admin/settings#changeSettingAction</code></td><td>settings.change</td><td><a href="#s-1.11">1.11</a></td></tr><tr class="yes"><td><code>/staff/admin/settings#proposeChangeAction</code></td><td>settings.financial.propose</td><td><a href="#s-1.9">1.9</a></td></tr><tr class="yes"><td><code>/staff/admin/settings#approveChangeAction</code></td><td>settings.financial.approve</td><td><a href="#s-1.9">1.9</a></td></tr><tr class="yes"><td><code>/staff/admin/settings#rejectChangeAction</code></td><td>settings.financial.approve</td><td><a href="#s-1.10">1.10</a></td></tr><tr class="yes"><td><code>/staff/admin/settings#withdrawChangeAction</code></td><td>settings.financial.propose</td><td><a href="#s-1.10">1.10</a></td></tr><tr class="yes"><td><code>/staff/admin/sources#createSourceAction</code></td><td>sources.manage</td><td><a href="#s-1.7">1.7</a></td></tr><tr class="yes"><td><code>/staff/admin/sources#toggleSourceAction</code></td><td>sources.manage</td><td><a href="#s-1.7">1.7</a></td></tr><tr class="yes"><td><code>/staff/admin/users#createStaffAction</code></td><td>users.manage</td><td><a href="#s-1.4">1.4</a></td></tr><tr class="yes"><td><code>/staff/admin/users#assignRoleAction</code></td><td>users.manage</td><td><a href="#s-1.4">1.4</a></td></tr><tr class="yes"><td><code>/staff/admin/users#revokeRoleAction</code></td><td>users.manage</td><td><a href="#s-1.6">1.6</a></td></tr><tr class="yes"><td><code>/staff/admin/users#deactivateAction</code></td><td>users.manage</td><td><a href="#s-1.6">1.6</a></td></tr><tr class="yes"><td><code>/staff/admin/users#reactivateAction</code></td><td>users.manage</td><td><a href="#s-1.6">1.6</a></td></tr><tr class="yes"><td><code>/staff/admin/users#resendLinkAction</code></td><td>users.manage</td><td><a href="#s-1.5">1.5</a></td></tr><tr class="no"><td><code>/staff/announcements#previewAnnouncementAction</code></td><td>announcement.send</td><td><span class="gap">not covered yet</span></td></tr><tr class="no"><td><code>/staff/announcements#sendAnnouncementAction</code></td><td>announcement.send</td><td><span class="gap">not covered yet</span></td></tr><tr class="yes"><td><code>/staff/bank#uploadOpeningAction</code></td><td>bankOpening.upload</td><td><a href="#s-3.1">3.1</a></td></tr><tr class="yes"><td><code>/staff/bank#commitOpeningAction</code></td><td>bankOpening.commit</td><td><a href="#s-3.1">3.1</a></td></tr><tr class="yes"><td><code>/staff/bank#rejectOpeningAction</code></td><td>bankOpening.commit</td><td><a href="#s-3.1">3.1</a></td></tr><tr class="no"><td><code>/staff/bank#saveMappingAction</code></td><td>bankStatement.upload</td><td><span class="gap">not covered yet</span></td></tr><tr class="no"><td><code>/staff/bank#importStatementAction</code></td><td>bankStatement.upload</td><td><span class="gap">not covered yet</span></td></tr><tr class="no"><td><code>/staff/bank#verifyLodgementAction</code></td><td>lodgement.verify</td><td><span class="gap">not covered yet</span></td></tr><tr class="no"><td><code>/staff/bank#tagMemberAction</code></td><td>bankCredit.tagMember</td><td><span class="gap">not covered yet</span></td></tr><tr class="no"><td><code>/staff/bank#matchVoucherAction</code></td><td>bankDebit.match</td><td><span class="gap">not covered yet</span></td></tr><tr class="no"><td><code>/staff/bank#verifyEntryAction</code></td><td>bankLineEntry.verify</td><td><span class="gap">not covered yet</span></td></tr><tr class="no"><td><code>/staff/bank#returnEntryAction</code></td><td>bankLineEntry.verify</td><td><span class="gap">not covered yet</span></td></tr><tr class="no"><td><code>/staff/bank#recordLodgementAction</code></td><td>lodgement.record</td><td><span class="gap">not covered yet</span></td></tr><tr class="no"><td><code>/staff/bank#recordEntryAction</code></td><td>bankLineEntry.record</td><td><span class="gap">not covered yet</span></td></tr><tr class="no"><td><code>/staff/exceptions#reviewExceptionAction</code></td><td>exception.review</td><td><span class="gap">not covered yet</span></td></tr><tr class="no"><td><code>/staff/exceptions#closeExceptionAction</code></td><td>exception.close</td><td><span class="gap">not covered yet</span></td></tr><tr class="yes"><td><code>/staff/legacy-loans#previewLegacyAction</code></td><td>legacyImport.upload</td><td><a href="#s-3.2">3.2</a></td></tr><tr class="yes"><td><code>/staff/legacy-loans#commitLegacyAction</code></td><td>legacyImport.commit</td><td><a href="#s-3.2">3.2</a></td></tr><tr class="no"><td><code>/staff/loans/new#captureApplicationAction</code></td><td>loan.application.captureAssisted</td><td><span class="gap">not covered yet</span></td></tr><tr class="no"><td><code>/staff/loans/[id]#verifyLoanAction</code></td><td>loan.verify</td><td><span class="gap">not covered yet</span></td></tr><tr class="no"><td><code>/staff/loans/[id]#resendGuaranteeAction</code></td><td>loan.verify</td><td><span class="gap">not covered yet</span></td></tr><tr class="no"><td><code>/staff/loans/[id]#recommendLoanAction</code></td><td>loan.recommend</td><td><span class="gap">not covered yet</span></td></tr><tr class="no"><td><code>/staff/loans/[id]#declineLoanAction</code></td><td>loan.decline</td><td><span class="gap">not covered yet</span></td></tr><tr class="no"><td><code>/staff/loans/[id]#approveLoanAction</code></td><td>loan.approve</td><td><span class="gap">not covered yet</span></td></tr><tr class="no"><td><code>/staff/loans/[id]#rejectLoanAction</code></td><td>loan.reject</td><td><span class="gap">not covered yet</span></td></tr><tr class="no"><td><code>/staff/loans/[id]#cancelApprovedLoanAction</code></td><td>loan.cancelApproved</td><td><span class="gap">not covered yet</span></td></tr><tr class="no"><td><code>/staff/loans/[id]#prepareVoucherAction</code></td><td>voucher.disbursement.prepare</td><td><span class="gap">not covered yet</span></td></tr><tr class="no"><td><code>/staff/loans/[id]#verifyVoucherAction</code></td><td>voucher.disbursement.verify</td><td><span class="gap">not covered yet</span></td></tr><tr class="no"><td><code>/staff/loans/[id]#returnVoucherAction</code></td><td>voucher.disbursement.verify</td><td><span class="gap">not covered yet</span></td></tr><tr class="yes"><td><code>/staff/members#activateMemberAction</code></td><td>member.activate</td><td><a href="#s-2.7">2.7</a></td></tr><tr class="yes"><td><code>/staff/members#declineMemberAction</code></td><td>member.activate</td><td><a href="#s-2.8">2.8</a></td></tr><tr class="yes"><td><code>/staff/members#setPayrollStaffNoAction</code></td><td>member.activate</td><td><a href="#s-2.7">2.7</a></td></tr><tr class="yes"><td><code>/staff/members#issueSignInLinkAction</code></td><td>member.signInLink.issue</td><td><a href="#s-2.4">2.4</a></td></tr><tr class="yes"><td><code>/staff/members/invitations#sendInvitationAction</code></td><td>invitation.send</td><td><a href="#s-2.5">2.5</a></td></tr><tr class="yes"><td><code>/staff/members/invitations#resendInvitationAction</code></td><td>invitation.send</td><td><a href="#s-2.5">2.5</a></td></tr><tr class="yes"><td><code>/staff/members/invitations#revokeInvitationAction</code></td><td>invitation.send</td><td><a href="#s-2.9">2.9</a></td></tr><tr class="yes"><td><code>/staff/members/invitations#previewBulkInvitationsAction</code></td><td>invitation.send</td><td><a href="#s-2.9">2.9</a></td></tr><tr class="yes"><td><code>/staff/members/invitations#sendBulkInvitationsAction</code></td><td>invitation.send</td><td><a href="#s-2.9">2.9</a></td></tr><tr class="yes"><td><code>/staff/members/profile-changes#approveProfileChangeAction</code></td><td>member.profileChange.approve</td><td><a href="#s-2.10">2.10</a></td></tr><tr class="yes"><td><code>/staff/members/profile-changes#rejectProfileChangeAction</code></td><td>member.profileChange.approve</td><td><a href="#s-2.10">2.10</a></td></tr><tr class="no"><td><code>/staff/reconciliation#runReconciliationAction</code></td><td>reconciliation.run</td><td><span class="gap">not covered yet</span></td></tr><tr class="no"><td><code>/staff/reconciliation#closeMonthAction</code></td><td>month.close</td><td><span class="gap">not covered yet</span></td></tr><tr class="no"><td><code>/staff/refunds#captureRefundAction</code></td><td>refund.captureRequest</td><td><span class="gap">not covered yet</span></td></tr><tr class="no"><td><code>/staff/refunds#approveRefundAction</code></td><td>refund.approve</td><td><span class="gap">not covered yet</span></td></tr><tr class="no"><td><code>/staff/refunds#rejectRefundAction</code></td><td>refund.approve</td><td><span class="gap">not covered yet</span></td></tr><tr class="no"><td><code>/staff/refunds#prepareRefundVoucherAction</code></td><td>voucher.refund.prepare</td><td><span class="gap">not covered yet</span></td></tr><tr class="no"><td><code>/staff/refunds#verifyRefundVoucherAction</code></td><td>voucher.refund.verify</td><td><span class="gap">not covered yet</span></td></tr><tr class="no"><td><code>/staff/refunds#returnRefundVoucherAction</code></td><td>voucher.refund.verify</td><td><span class="gap">not covered yet</span></td></tr><tr class="no"><td><code>/staff/refunds#prepareReclassificationAction</code></td><td>reclassification.prepare</td><td><span class="gap">not covered yet</span></td></tr><tr class="no"><td><code>/staff/refunds#verifyReclassificationAction</code></td><td>reclassification.verify</td><td><span class="gap">not covered yet</span></td></tr><tr class="no"><td><code>/staff/refunds#returnReclassificationAction</code></td><td>reclassification.verify</td><td><span class="gap">not covered yet</span></td></tr><tr class="no"><td><code>/staff/remittance#uploadAdviceAction</code></td><td>sourceAdvice.upload</td><td><span class="gap">not covered yet</span></td></tr><tr class="no"><td><code>/staff/remittance#previewScheduleAction</code></td><td>schedule.upload</td><td><span class="gap">not covered yet</span></td></tr><tr class="no"><td><code>/staff/remittance#commitScheduleAction</code></td><td>schedule.commit</td><td><span class="gap">not covered yet</span></td></tr><tr class="no"><td><code>/staff/remittance#prepareCorrectionAction</code></td><td>correction.prepare</td><td><span class="gap">not covered yet</span></td></tr><tr class="no"><td><code>/staff/remittance#verifyCorrectionAction</code></td><td>correction.verify</td><td><span class="gap">not covered yet</span></td></tr><tr class="no"><td><code>/staff/remittance#returnCorrectionAction</code></td><td>correction.verify</td><td><span class="gap">not covered yet</span></td></tr><tr class="yes"><td><code>/join/[token]#requestCodeAction</code></td><td>no login needed</td><td><a href="#s-2.2">2.2</a>, <a href="#s-2.3">2.3</a></td></tr><tr class="yes"><td><code>/join/[token]#beginScanUploadAction</code></td><td>no login needed</td><td><a href="#s-2.2">2.2</a></td></tr><tr class="yes"><td><code>/join/[token]#finishScanUploadAction</code></td><td>no login needed</td><td><a href="#s-2.2">2.2</a></td></tr><tr class="yes"><td><code>/join/[token]#checkDetailsAction</code></td><td>no login needed</td><td><a href="#s-2.6">2.6</a></td></tr><tr class="yes"><td><code>/join/[token]#checkPasswordAction</code></td><td>no login needed</td><td><a href="#s-2.2">2.2</a></td></tr><tr class="yes"><td><code>/join/[token]#registerAction</code></td><td>no login needed</td><td><a href="#s-2.6">2.6</a></td></tr><tr class="yes"><td><code>/join/[token]#activateAction</code></td><td>no login needed</td><td><a href="#s-2.2">2.2</a></td></tr><tr class="yes"><td><code>/#setPreferredChannelAction</code></td><td>no login needed</td><td><a href="#s-1.14">1.14</a></td></tr><tr class="yes"><td><code>/setup#createFirstAdmin</code></td><td>no login needed</td><td><a href="#s-1.2">1.2</a></td></tr><tr class="no"><td><code>/src/evidence#beginEvidenceUpload</code></td><td>evidence.upload</td><td><span class="gap">not covered yet</span></td></tr><tr class="no"><td><code>/src/evidence#finishEvidenceUpload</code></td><td>evidence.upload</td><td><span class="gap">not covered yet</span></td></tr></tbody></table></div></details>
+    <details><summary>Pages</summary><div class="scroll"><table><thead><tr><th>Page</th><th>Who may open it</th><th>Step</th></tr></thead><tbody><tr class="yes"><td><code>/</code></td><td>public</td><td><a href="#s-1.1">1.1</a></td></tr><tr class="yes"><td><code>/access/[token]</code></td><td>public</td><td><a href="#s-2.4">2.4</a></td></tr><tr class="no"><td><code>/forbidden</code></td><td>public</td><td><span class="gap">not covered yet</span></td></tr><tr class="yes"><td><code>/forgot-password</code></td><td>public</td><td><a href="#s-2.12">2.12</a></td></tr><tr class="no"><td><code>/guarantee/[token]</code></td><td>public</td><td><span class="gap">not covered yet</span></td></tr><tr class="yes"><td><code>/join/[token]</code></td><td>public</td><td><a href="#s-2.2">2.2</a></td></tr><tr class="yes"><td><code>/member</code></td><td>member</td><td><a href="#s-2.2">2.2</a></td></tr><tr class="no"><td><code>/member/credit</code></td><td>member</td><td><span class="gap">not covered yet</span></td></tr><tr class="yes"><td><code>/member/history</code></td><td>member</td><td><a href="#s-3.5">3.5</a></td></tr><tr class="yes"><td><code>/member/loans</code></td><td>member</td><td><a href="#s-3.5">3.5</a></td></tr><tr class="yes"><td><code>/member/loans/[id]</code></td><td>member</td><td><a href="#s-3.5">3.5</a></td></tr><tr class="no"><td><code>/member/loans/apply</code></td><td>member</td><td><span class="gap">not covered yet</span></td></tr><tr class="yes"><td><code>/member/profile</code></td><td>member</td><td><a href="#s-2.10">2.10</a></td></tr><tr class="yes"><td><code>/reset-password</code></td><td>public</td><td><a href="#s-1.5">1.5</a></td></tr><tr class="yes"><td><code>/setup</code></td><td>public</td><td><a href="#s-1.2">1.2</a></td></tr><tr class="yes"><td><code>/sign-in</code></td><td>public</td><td><a href="#s-1.1">1.1</a></td></tr><tr class="yes"><td><code>/staff</code></td><td>staff</td><td><a href="#s-1.3">1.3</a></td></tr><tr class="yes"><td><code>/staff/account</code></td><td>staff</td><td><a href="#s-1.14">1.14</a></td></tr><tr class="yes"><td><code>/staff/admin/bank-accounts</code></td><td>bankAccounts.manage</td><td><a href="#s-1.8">1.8</a></td></tr><tr class="yes"><td><code>/staff/admin/import-members</code></td><td>member.import.upload</td><td><a href="#s-2.1">2.1</a></td></tr><tr class="yes"><td><code>/staff/admin/jobs</code></td><td>jobs.run</td><td><a href="#s-1.13">1.13</a></td></tr><tr class="yes"><td><code>/staff/admin/modules</code></td><td>modules.manage</td><td><a href="#s-1.12">1.12</a></td></tr><tr class="yes"><td><code>/staff/admin/outbox</code></td><td>users.manage</td><td><a href="#s-1.5">1.5</a></td></tr><tr class="yes"><td><code>/staff/admin/settings</code></td><td>settings.read, settings.change, settings.financial.propose, settings.financial.approve</td><td><a href="#s-1.9">1.9</a></td></tr><tr class="yes"><td><code>/staff/admin/sources</code></td><td>sources.manage</td><td><a href="#s-1.7">1.7</a></td></tr><tr class="yes"><td><code>/staff/admin/users</code></td><td>users.manage</td><td><a href="#s-1.4">1.4</a></td></tr><tr class="no"><td><code>/staff/announcements</code></td><td>announcement.send</td><td><span class="gap">not covered yet</span></td></tr><tr class="yes"><td><code>/staff/audit</code></td><td>audit.read</td><td><a href="#s-1.15">1.15</a></td></tr><tr class="yes"><td><code>/staff/bank</code></td><td>staff</td><td><a href="#s-3.1">3.1</a></td></tr><tr class="no"><td><code>/staff/bank/ageing</code></td><td>credit.read</td><td><span class="gap">not covered yet</span></td></tr><tr class="no"><td><code>/staff/bank/cashier</code></td><td>credit.read</td><td><span class="gap">not covered yet</span></td></tr><tr class="no"><td><code>/staff/bank/matching</code></td><td>credit.read</td><td><span class="gap">not covered yet</span></td></tr><tr class="no"><td><code>/staff/dashboard</code></td><td>dashboard.gmd.read</td><td><span class="gap">not covered yet</span></td></tr><tr class="no"><td><code>/staff/dashboard/ledger</code></td><td>dashboard.gmd.read</td><td><span class="gap">not covered yet</span></td></tr><tr class="no"><td><code>/staff/evidence</code></td><td>evidence.read, evidence.upload</td><td><span class="gap">not covered yet</span></td></tr><tr class="no"><td><code>/staff/exceptions</code></td><td>staff</td><td><span class="gap">not covered yet</span></td></tr><tr class="yes"><td><code>/staff/legacy-loans</code></td><td>legacyImport.upload, legacyImport.commit</td><td><a href="#s-3.2">3.2</a></td></tr><tr class="yes"><td><code>/staff/legacy-loans/[id]</code></td><td>legacyImport.commit, legacyImport.upload</td><td><a href="#s-3.2">3.2</a></td></tr><tr class="yes"><td><code>/staff/loans</code></td><td>credit.read, guarantorForm.print, loan.application.captureAssisted</td><td><a href="#s-3.4">3.4</a></td></tr><tr class="yes"><td><code>/staff/loans/[id]</code></td><td>credit.read</td><td><a href="#s-3.4">3.4</a></td></tr><tr class="no"><td><code>/staff/loans/new</code></td><td>loan.application.captureAssisted</td><td><span class="gap">not covered yet</span></td></tr><tr class="yes"><td><code>/staff/members</code></td><td>member.kyc.read, member.directory.read, member.activate, invitation.send</td><td><a href="#s-2.7">2.7</a></td></tr><tr class="yes"><td><code>/staff/members/[id]</code></td><td>member.kyc.read, member.directory.read, member.signInLink.issue</td><td><a href="#s-2.4">2.4</a></td></tr><tr class="yes"><td><code>/staff/members/invitations</code></td><td>invitation.send</td><td><a href="#s-2.5">2.5</a></td></tr><tr class="yes"><td><code>/staff/members/profile-changes</code></td><td>member.profileChange.approve</td><td><a href="#s-2.10">2.10</a></td></tr><tr class="no"><td><code>/staff/reconciliation</code></td><td>credit.read</td><td><span class="gap">not covered yet</span></td></tr><tr class="no"><td><code>/staff/refunds</code></td><td>credit.read</td><td><span class="gap">not covered yet</span></td></tr><tr class="no"><td><code>/staff/remittance</code></td><td>sourceAdvice.upload, deductionSchedule.read, schedule.upload, credit.read</td><td><span class="gap">not covered yet</span></td></tr><tr class="no"><td><code>/staff/remittance/batches/[id]</code></td><td>schedule.upload, schedule.commit</td><td><span class="gap">not covered yet</span></td></tr><tr class="no"><td><code>/staff/remittance/deductions</code></td><td>deductionSchedule.read</td><td><span class="gap">not covered yet</span></td></tr><tr class="no"><td><code>/staff/remittance/schedules/[id]</code></td><td>credit.read, correction.prepare, correction.verify</td><td><span class="gap">not covered yet</span></td></tr><tr class="yes"><td><code>/staff/reports</code></td><td>audit.read</td><td><a href="#s-3.6">3.6</a></td></tr><tr class="yes"><td><code>/staff/reports/[key]</code></td><td>staff</td><td><a href="#s-3.6">3.6</a></td></tr><tr class="yes"><td><code>/two-factor</code></td><td>public</td><td><a href="#s-1.3">1.3</a></td></tr><tr class="yes"><td><code>/two-factor/setup</code></td><td>member</td><td><a href="#s-1.3">1.3</a></td></tr><tr class="no"><td><code>/verify/[token]</code></td><td>public</td><td><span class="gap">not covered yet</span></td></tr></tbody></table></div></details>
+    <details><summary>API routes</summary><div class="scroll"><table><thead><tr><th>Route</th><th>Methods</th><th>Step</th></tr></thead><tbody><tr class="no"><td><code>/api/auth/[...all]</code></td><td>(auth handler)</td><td><span class="gap">not covered yet</span></td></tr><tr class="no"><td><code>/api/dev/evidence-store</code></td><td>PUT, GET</td><td><span class="gap">not covered yet</span></td></tr><tr class="yes"><td><code>/api/v1/audit/export</code></td><td>GET</td><td><a href="#s-1.15">1.15</a></td></tr><tr class="no"><td><code>/api/v1/deduction-schedule</code></td><td>GET</td><td><span class="gap">not covered yet</span></td></tr><tr class="no"><td><code>/api/v1/evidence/[id]</code></td><td>GET</td><td><span class="gap">not covered yet</span></td></tr><tr class="no"><td><code>/api/v1/guarantor-form</code></td><td>GET</td><td><span class="gap">not covered yet</span></td></tr><tr class="yes"><td><code>/api/v1/health</code></td><td>(auth handler)</td><td><a href="#s-1.1">1.1</a></td></tr><tr class="yes"><td><code>/api/v1/jobs/run</code></td><td>GET</td><td><a href="#s-1.13">1.13</a></td></tr><tr class="no"><td><code>/api/v1/loans/[id]/payoff-quote</code></td><td>GET</td><td><span class="gap">not covered yet</span></td></tr><tr class="no"><td><code>/api/v1/loans/[id]/statement</code></td><td>GET</td><td><span class="gap">not covered yet</span></td></tr><tr class="yes"><td><code>/api/v1/me/data-copy</code></td><td>GET</td><td><a href="#s-2.11">2.11</a></td></tr><tr class="yes"><td><code>/api/v1/modules/[code]/status</code></td><td>GET</td><td><a href="#s-1.12">1.12</a></td></tr><tr class="no"><td><code>/api/v1/receipts/[rowId]</code></td><td>GET</td><td><span class="gap">not covered yet</span></td></tr><tr class="yes"><td><code>/api/v1/reports/[key]</code></td><td>GET</td><td><a href="#s-3.6">3.6</a></td></tr><tr class="no"><td><code>/api/v1/sms/delivery/[provider]</code></td><td>POST</td><td><span class="gap">not covered yet</span></td></tr><tr class="yes"><td><code>/api/v1/templates/[file]</code></td><td>GET</td><td><a href="#s-2.1">2.1</a></td></tr></tbody></table></div></details>
+    <details><summary>Permissions</summary><div class="scroll"><table><thead><tr><th>Permission</th><th>Roles</th><th>Used</th></tr></thead><tbody><tr class="yes"><td><code>users.manage</code></td><td>ADMIN</td><td>used</td></tr><tr class="yes"><td><code>sources.manage</code></td><td>ADMIN</td><td>used</td></tr><tr class="yes"><td><code>bankAccounts.manage</code></td><td>ADMIN</td><td>used</td></tr><tr class="yes"><td><code>modules.manage</code></td><td>ADMIN</td><td>used</td></tr><tr class="yes"><td><code>jobs.run</code></td><td>ADMIN</td><td>used</td></tr><tr class="yes"><td><code>settings.read</code></td><td>ADMIN, MANAGEMENT, GMD, AUDITOR</td><td>used</td></tr><tr class="yes"><td><code>settings.change</code></td><td>ADMIN</td><td>used</td></tr><tr class="yes"><td><code>settings.financial.propose</code></td><td>ADMIN</td><td>used</td></tr><tr class="yes"><td><code>settings.financial.approve</code></td><td>MANAGEMENT</td><td>used</td></tr><tr class="yes"><td><code>audit.read</code></td><td>AUDITOR</td><td>used</td></tr><tr class="no"><td><code>announcement.send</code></td><td>GMD, SECRETARY</td><td><span class="gap">not used yet</span></td></tr><tr class="no"><td><code>dashboard.gmd.read</code></td><td>GMD, AUDITOR</td><td><span class="gap">not used yet</span></td></tr><tr class="no"><td><code>evidence.upload</code></td><td>TREASURER, FINANCE_MANAGER, CASHIER, LOAN_OFFICER, MANAGEMENT, GMD</td><td><span class="gap">not used yet</span></td></tr><tr class="no"><td><code>evidence.read</code></td><td>TREASURER, FINANCE_MANAGER, CASHIER, LOAN_OFFICER, MANAGEMENT, GMD, AUDITOR</td><td><span class="gap">not used yet</span></td></tr><tr class="yes"><td><code>invitation.send</code></td><td>ADMIN, GMD, SECRETARY</td><td>used</td></tr><tr class="no"><td><code>invitation.read</code></td><td>ADMIN, GMD, SECRETARY, AUDITOR</td><td><span class="gap">not used yet</span></td></tr><tr class="yes"><td><code>member.directory.read</code></td><td>SECRETARY, LOAN_OFFICER, GMD, AUDITOR</td><td>used</td></tr><tr class="yes"><td><code>member.kyc.read</code></td><td>LOAN_OFFICER, MANAGEMENT, AUDITOR</td><td>used</td></tr><tr class="yes"><td><code>member.import.upload</code></td><td>ADMIN</td><td>used</td></tr><tr class="yes"><td><code>member.activate</code></td><td>LOAN_OFFICER</td><td>used</td></tr><tr class="yes"><td><code>member.signInLink.issue</code></td><td>LOAN_OFFICER</td><td>used</td></tr><tr class="yes"><td><code>member.profileChange.approve</code></td><td>LOAN_OFFICER</td><td>used</td></tr><tr class="no"><td><code>self.loan.apply</code></td><td>MEMBER</td><td><span class="gap">not used yet</span></td></tr><tr class="yes"><td><code>self.profileChange.request</code></td><td>MEMBER</td><td>used</td></tr><tr class="no"><td><code>self.refund.request</code></td><td>MEMBER</td><td><span class="gap">not used yet</span></td></tr><tr class="no"><td><code>self.read</code></td><td>MEMBER</td><td><span class="gap">not used yet</span></td></tr><tr class="yes"><td><code>loan.application.captureAssisted</code></td><td>LOAN_OFFICER</td><td>used</td></tr><tr class="no"><td><code>loan.verify</code></td><td>LOAN_OFFICER</td><td><span class="gap">not used yet</span></td></tr><tr class="yes"><td><code>guarantorForm.print</code></td><td>LOAN_OFFICER</td><td>used</td></tr><tr class="no"><td><code>loan.recommend</code></td><td>LOAN_OFFICER</td><td><span class="gap">not used yet</span></td></tr><tr class="no"><td><code>loan.decline</code></td><td>LOAN_OFFICER</td><td><span class="gap">not used yet</span></td></tr><tr class="no"><td><code>loan.approve</code></td><td>MANAGEMENT</td><td><span class="gap">not used yet</span></td></tr><tr class="no"><td><code>loan.reject</code></td><td>MANAGEMENT</td><td><span class="gap">not used yet</span></td></tr><tr class="no"><td><code>loan.cancelApproved</code></td><td>MANAGEMENT</td><td><span class="gap">not used yet</span></td></tr><tr class="no"><td><code>voucher.disbursement.prepare</code></td><td>CASHIER</td><td><span class="gap">not used yet</span></td></tr><tr class="no"><td><code>voucher.disbursement.verify</code></td><td>FINANCE_MANAGER</td><td><span class="gap">not used yet</span></td></tr><tr class="no"><td><code>payoffQuote.issue</code></td><td>MEMBER, LOAN_OFFICER, TREASURER, FINANCE_MANAGER, MANAGEMENT</td><td><span class="gap">not used yet</span></td></tr><tr class="yes"><td><code>legacyImport.upload</code></td><td>ADMIN</td><td>used</td></tr><tr class="yes"><td><code>legacyImport.commit</code></td><td>FINANCE_MANAGER</td><td>used</td></tr><tr class="yes"><td><code>bankOpening.upload</code></td><td>ADMIN</td><td>used</td></tr><tr class="yes"><td><code>bankOpening.commit</code></td><td>FINANCE_MANAGER</td><td>used</td></tr><tr class="no"><td><code>sourceAdvice.upload</code></td><td>FINANCE_MANAGER</td><td><span class="gap">not used yet</span></td></tr><tr class="no"><td><code>schedule.upload</code></td><td>TREASURER</td><td><span class="gap">not used yet</span></td></tr><tr class="no"><td><code>deductionSchedule.read</code></td><td>TREASURER, FINANCE_MANAGER</td><td><span class="gap">not used yet</span></td></tr><tr class="no"><td><code>schedule.commit</code></td><td>TREASURER</td><td><span class="gap">not used yet</span></td></tr><tr class="no"><td><code>correction.prepare</code></td><td>TREASURER</td><td><span class="gap">not used yet</span></td></tr><tr class="no"><td><code>correction.verify</code></td><td>FINANCE_MANAGER</td><td><span class="gap">not used yet</span></td></tr><tr class="no"><td><code>reclassification.prepare</code></td><td>TREASURER</td><td><span class="gap">not used yet</span></td></tr><tr class="no"><td><code>reclassification.verify</code></td><td>FINANCE_MANAGER</td><td><span class="gap">not used yet</span></td></tr><tr class="no"><td><code>bankStatement.upload</code></td><td>FINANCE_MANAGER</td><td><span class="gap">not used yet</span></td></tr><tr class="no"><td><code>bankCredit.tagMember</code></td><td>FINANCE_MANAGER</td><td><span class="gap">not used yet</span></td></tr><tr class="no"><td><code>lodgement.verify</code></td><td>FINANCE_MANAGER</td><td><span class="gap">not used yet</span></td></tr><tr class="no"><td><code>bankDebit.match</code></td><td>FINANCE_MANAGER</td><td><span class="gap">not used yet</span></td></tr><tr class="no"><td><code>lodgement.record</code></td><td>CASHIER</td><td><span class="gap">not used yet</span></td></tr><tr class="no"><td><code>bankLineEntry.record</code></td><td>CASHIER</td><td><span class="gap">not used yet</span></td></tr><tr class="no"><td><code>bankLineEntry.verify</code></td><td>FINANCE_MANAGER</td><td><span class="gap">not used yet</span></td></tr><tr class="no"><td><code>reconciliation.run</code></td><td>FINANCE_MANAGER</td><td><span class="gap">not used yet</span></td></tr><tr class="no"><td><code>exception.review</code></td><td>FINANCE_MANAGER</td><td><span class="gap">not used yet</span></td></tr><tr class="no"><td><code>exception.close</code></td><td>GMD</td><td><span class="gap">not used yet</span></td></tr><tr class="no"><td><code>month.close</code></td><td>FINANCE_MANAGER</td><td><span class="gap">not used yet</span></td></tr><tr class="no"><td><code>refund.captureRequest</code></td><td>LOAN_OFFICER</td><td><span class="gap">not used yet</span></td></tr><tr class="no"><td><code>refund.approve</code></td><td>MANAGEMENT</td><td><span class="gap">not used yet</span></td></tr><tr class="no"><td><code>voucher.refund.prepare</code></td><td>CASHIER</td><td><span class="gap">not used yet</span></td></tr><tr class="no"><td><code>voucher.refund.verify</code></td><td>FINANCE_MANAGER</td><td><span class="gap">not used yet</span></td></tr><tr class="yes"><td><code>credit.read</code></td><td>TREASURER, FINANCE_MANAGER, CASHIER, LOAN_OFFICER, MANAGEMENT, GMD, AUDITOR</td><td>used</td></tr><tr class="no"><td><code>reports.read</code></td><td>TREASURER, FINANCE_MANAGER, MANAGEMENT, GMD, AUDITOR</td><td><span class="gap">not used yet</span></td></tr><tr class="no"><td><code>ledger.export</code></td><td>AUDITOR</td><td><span class="gap">not used yet</span></td></tr></tbody></table></div></details>
+  </section>
+</main>
+<script>
+const KEY = "dommus-full-walkthrough-v1";
+let ticks = {}; try { ticks = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(ticks)); } catch (e) {} };
+const steps = [...document.querySelectorAll(".step")];
+const role = document.getElementById("role");
+try { role.value = localStorage.getItem(KEY + "-role") || ""; } catch (e) {}
+function render() {
+  const r = role.value; let shown = 0, done = 0, next = null;
+  for (const s of steps) {
+    const on = !r || s.dataset.roles.split(" ").includes(r);
+    s.classList.toggle("hide", !on);
+    const t = !!ticks[s.id.slice(2)]; s.classList.toggle("done", t); s.querySelector(".tick").checked = t;
+    if (on) { shown++; if (t) done++; else if (!next) next = s; }
+  }
+  document.getElementById("count").textContent = done + " / " + shown;
+  document.getElementById("meter").style.width = (shown ? (100 * done) / shown : 0) + "%";
+  document.getElementById("next").innerHTML = next ? 'Next: <a href="#' + next.id + '">' + next.querySelector(".num").textContent + " " + next.querySelector(".who").textContent + "</a>" : "<b>Every shown step is done.</b>";
+}
+document.addEventListener("change", (ev) => {
+  if (ev.target.classList.contains("tick")) { const id = ev.target.dataset.id; if (ev.target.checked) ticks[id] = true; else delete ticks[id]; save(); render(); }
+  if (ev.target === role) { try { localStorage.setItem(KEY + "-role", role.value); } catch (e) {} render(); }
+});
+document.getElementById("clear").onclick = () => { if (confirm("Clear every tick?")) { ticks = {}; save(); render(); } };
+render();
+</script>
