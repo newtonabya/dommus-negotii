@@ -393,6 +393,10 @@ await step("6.7 · Treasurer posts Ifeoma's direct payment (SUPPLEMENTARY, W13 w
   const p = await previewSchedule(db, store, treasurer, header({ monthCovered: "2026-11", scheduleType: "SUPPLEMENTARY", controlTotal: "23000", rowCount: "1" }), { filename: f.filename, bytes });
   await commitSchedule(db, treasurer, p.batchId);
   expectEq("supplementary reference", (await db.remittanceSchedule.findFirstOrThrow({ where: { type: "SUPPLEMENTARY" } })).scheduleReference, "SCH/REF/0003");
+  const supp = await db.remittanceSchedule.findFirstOrThrow({ where: { type: "SUPPLEMENTARY" } });
+  const tagged = await db.lodgement.findFirstOrThrow({ where: { scheduleId: supp.id } });
+  expectEq("tagged lodgement status", tagged.status, "BANK_VERIFIED");
+  await recordLodgement(db, cashier, tagged.id);
 });
 await snap("Ifeoma after her direct payment", "CSS-2026-00004");
 await step("6.8 · Ageing", async () => {
@@ -444,6 +448,81 @@ await step("7.4 · Statement W11: both refund debits matched", async () => {
   for (const ref of ["TRF-RF-001", "TRF-RF-002"]) await matchVoucher(db, fm, (await line(ref)).id, (await db.voucher.findFirstOrThrow({ where: { transferRef: ref, status: "VERIFIED" } })).id);
   const open = await db.bankStatementLine.findMany({ where: { bankAccountId: union.id, lodgementId: null, voucherId: null, tag: { is: null }, entry: { is: null } } });
   expectEq("unexplained lines", open.map((l) => `${l.reference ?? ""} ${naira(l.amount)}`.trim()).join("; "), "₦12,500.00");
+});
+
+// ── Phase 8: month end ──
+const gmd = who("gmd");
+const { runReconciliation } = await import("@/modules/credit/reconciliation/reconciliation");
+const { closeMonth, nextMonthToClose } = await import("@/modules/credit/reconciliation/close");
+const { closeException, reviewException } = await import("@/shell/exceptions/exceptions");
+const { gmdDashboard } = await import("@/modules/credit/reports/dashboard");
+const big = (_k: string, v: unknown) => (typeof v === "bigint" ? v.toString() : v);
+await step("8.1 · Finance Manager runs the October reconciliation", async () => {
+  expectEq("first month to close", await nextMonthToClose(db, today), "2026-10");
+  await refused("closing October before a run", () => closeMonth(db, store, fm, "2026-10"));
+  await refused("running November", () => runReconciliation(db, fm, "2026-11"));
+  const run = await runReconciliation(db, fm, "2026-10");
+  const text = JSON.stringify((run as { results?: unknown }).results ?? run, big);
+  results["October run"] = text.slice(0, 1500);
+  console.log(`     · ${results["October run"]}`);
+  const ex = await db.exceptionRecord.findMany({ where: { status: { not: "CLOSED" } }, orderBy: { type: "desc" } });
+  expectEq("open exceptions", ex.map((e) => `${e.type} ${naira(e.amount ?? 0n)}`).join("; "), "SHORTFALL ₦5,000.00; IN_BANK_NOT_IN_SYSTEM ₦12,500.00");
+});
+await step("8.2–8.3 · Shortfall reviewed and closed; the unknown deposit reviewed and left open", async () => {
+  const ex = await db.exceptionRecord.findMany({ where: { status: { not: "CLOSED" } } });
+  const shortfall = ex.find((e) => e.type === "SHORTFALL")!, unknown = ex.find((e) => e.type === "IN_BANK_NOT_IN_SYSTEM")!;
+  await refused("GMD closes an unreviewed exception", async () => closeException(db, gmd, unknown.id, "Confirmed with the bank today.", await upload(gmd.id, pdf("x.pdf"))));
+  await reviewException(db, fm, shortfall.id, "Bursary confirmed it lodged ₦5,000 short; the balance comes with November.", await upload(fm.id, L("documents/D5-shortfall-review-note.pdf")));
+  await refused("GMD closes without evidence", () => closeException(db, gmd, shortfall.id, "Confirmed with the bursary; balance follows in November.", null));
+  await closeException(db, gmd, shortfall.id, "Confirmed with the bursary; balance follows in November.", await upload(gmd.id, L("documents/D6-shortfall-confirmation.pdf")));
+  await reviewException(db, fm, unknown.id, "Union Bank can't name the depositor yet; asked for the teller slip.", null);
+  expectEq("exception statuses", (await db.exceptionRecord.findMany({ orderBy: { type: "desc" } })).map((e) => `${e.type} ${e.status}`).join("; "), "SHORTFALL CLOSED; IN_BANK_NOT_IN_SYSTEM UNDER_REVIEW");
+});
+await step("8.4 · Finance Manager closes October", async () => {
+  await refused("closing November", () => closeMonth(db, store, fm, "2026-11"));
+  await closeMonth(db, store, fm, "2026-10");
+  await refused("closing October again", () => closeMonth(db, store, fm, "2026-10"));
+  expectEq("next month to close", await nextMonthToClose(db, today), "2026-11");
+});
+await step("8.5 · GMD dashboard and reports", async () => {
+  const d = await gmdDashboard(db, today);
+  results["dashboard credit"] = JSON.stringify(d.credit, big);
+  results["dashboard cash"] = JSON.stringify(d.cash, big).slice(0, 1200);
+  results["dashboard revenue"] = JSON.stringify(d.revenue, big).slice(0, 800);
+  console.log(`     · credit ${results["dashboard credit"]}\n     · cash ${results["dashboard cash"]}\n     · revenue ${results["dashboard revenue"]}`);
+  for (const [key, from, to] of [["interest-income", "2026-10-01", "2026-10-31"], ["interest-income", "2026-11-01", today], ["arrears", "2026-10-01", today], ["overpayment-credits", "2026-10-01", today], ["prior-period", "2026-10-01", today], ["active-loans", "2026-10-01", today]] as const) {
+    const r = await REPORTS.find((x) => x.key === key)!.build(db, { from, to });
+    results[`report ${key} ${from}`] = `rows ${r.rows.length}; totals ${JSON.stringify(r.totals ?? [], big)}`;
+    console.log(`     · ${key} ${from}..${to}: ${results[`report ${key} ${from}`]}`);
+  }
+});
+
+// ── Phase 9: communication ──
+const { previewAnnouncement, sendAnnouncement } = await import("@/modules/credit/announcements");
+await step("9.1 · GMD: an announcement to every active member, by SMS and email", async () => {
+  const input = { audience: "ALL", viaSms: true, viaEmail: true, subject: "Office closed on 1 December", body: "The MOAUM office is closed on Tuesday 1 December. Loan and refund requests made that day are handled on 2 December." };
+  const p = await previewAnnouncement(db, input);
+  results["announcement preview"] = `${p.audienceLabel}: ${p.recipientCount} recipients, ${p.smsCount} SMS × ${p.smsUnitsEach} unit(s) = ${p.smsUnits}, ${p.emailCount} email, ${p.withoutEmail} without email`;
+  console.log(`     · ${results["announcement preview"]}`);
+  await refused("text changed after the check", () => sendAnnouncement(db, gmd, { ...input, body: input.body + " Thank you." }, p.token));
+  await sendAnnouncement(db, gmd, input, p.token);
+  const k = await member("LP1005");
+  const msgs = await db.userMessage.findMany({ where: { userId: k.userId as string }, orderBy: { createdAt: "asc" } });
+  results["Kelechi messages"] = `${msgs.length}: ${msgs.map((m) => (m as { subject?: string | null }).subject ?? "").join(" | ")}`.slice(0, 900);
+  console.log(`     · Kelechi's Messages: ${results["Kelechi messages"]}`);
+});
+
+// ── Phase 10: refusals and security ──
+await step("10.4 · Adaeze applies with a non-member guarantor: refused without the signed form, then submitted and cancelled", async () => {
+  const a = await member("LP1001");
+  await db.member.update({ where: { id: a.id }, data: { address: "3 Bank Road, Makurdi", nextOfKinName: "Obi Okoro", nextOfKinPhone: "08048512339", idScanEvidenceId: await upload(a.userId as string, jpg("id-adaeze.jpg")) } });
+  const au = userOf(a);
+  const app = { amount: "40,000", tenure: 2, purpose: "Medical bills", guarantorIsMember: false, guarantorName: "Ngozi Okoro", guarantorPhone: "08061230004", guarantorAddress: "3 Bank Road, Makurdi", guarantorRelationship: "Sister", payoutBank: "First Bank", payoutAccountNo: "3015556665", payoutAccountName: "Adaeze Okoro" };
+  await refused("submit without the guarantor form", () => saveMemberApplication(db, au, app, true));
+  const r = await saveMemberApplication(db, au, { ...app, guarantorFormEvidenceId: await upload(a.userId as string, W("W19-adaeze-guarantor-form.pdf")) }, true);
+  expectEq("Adaeze's application", r.loanAccountNo, "CSS-2026-00010");
+  await cancelMemberApplication(db, au, r.loanId, "Paid the bills from savings");
+  expectEq("Adaeze's application status", (await db.loan.findUniqueOrThrow({ where: { id: r.loanId } })).status, "CANCELLED");
 });
 
 console.log(problems.length ? `\n${problems.length} problem(s):\n- ${problems.join("\n- ")}` : "\nEvery figure matched.");

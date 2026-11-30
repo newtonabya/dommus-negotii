@@ -43,6 +43,8 @@ const child = spawn(process.platform === "win32" ? "npx.cmd" : "npx", ["next", "
     SMS_TEST_RECIPIENTS: "",
     EVIDENCE_STORE: "local",
     EVIDENCE_LOCAL_DIR: ".evidence-store-walkthrough",
+    // Lets step 9.5 send a delivery report to /api/v1/sms/delivery/log (local only, not a real secret).
+    SMS_WEBHOOK_SECRET: "walkthrough-delivery-test",
   },
 });
 child.on("exit", (code) => process.exit(code ?? 0));

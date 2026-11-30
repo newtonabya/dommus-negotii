@@ -20,6 +20,6 @@
 
 ## Adding a phase
 
-1. Add its steps to `PHASES` in `full-walkthrough-steps.mjs`, each with `covers` (ids from `actions.json`); remove it from `TO_COME`.
-2. Rehearse any figures in `rehearse-full.mts` on an emptied branch; mark those steps `checked: "rehearsed"`, the rest `"screen"`.
+1. Add its steps to `PHASES` in `full-walkthrough-steps.mjs`, each with `covers` (ids from `actions.json`) and, for permissions used only through a report or a download, `perms`; remove it from `TO_COME`.
+2. Rehearse any figures in `rehearse-full.mts` on an emptied branch (it runs every phase from nothing, about 10 minutes; what members do with SMS codes and ID uploads is stood in for directly, see "Stand-ins" in the script); mark those steps `checked: "rehearsed"`, the rest `"screen"`.
 3. `node scripts/demo/make-full-walkthrough.mjs` (it refuses a `covers` id the app doesn't have), then empty the branch again.

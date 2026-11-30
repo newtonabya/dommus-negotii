@@ -33,6 +33,8 @@ const cov = {
 };
 const permsCovered = new Set(inv.actions.filter((a) => coveredBy.has(a.id)).flatMap((a) => a.permissions));
 inv.pages.filter((p) => coveredBy.has(p.route)).forEach((p) => p.permissions.forEach((x) => permsCovered.add(x)));
+// Permissions a step uses through a report or a download (API routes carry none in the inventory).
+for (const p of PHASES) for (const s of p.steps) for (const x of s.perms ?? []) { if (!inv.permissions.some((q) => q.action === x)) { console.error(`Unknown permission in ${s.id}: ${x}`); process.exit(1); } permsCovered.add(x); }
 const permRows = inv.permissions.map((p) => `<tr class="${permsCovered.has(p.action) ? "yes" : "no"}"><td><code>${e(p.action)}</code></td><td>${e(p.roles.join(", "))}</td><td>${permsCovered.has(p.action) ? "used" : "<span class=\"gap\">not used yet</span>"}</td></tr>`).join("");
 
 const stepHtml = (s) => `<li class="step" id="s-${e(s.id)}" data-roles="${e(s.roles.join(" "))}">
@@ -109,7 +111,7 @@ details summary { cursor:pointer; font-weight:700; }
   </section>
 
   ${phaseHtml}
-  <section class="panel"><h2>Still to come</h2><ul>${toCome}</ul></section>
+  ${toCome ? `<section class="panel"><h2>Still to come</h2><ul>${toCome}</ul></section>` : ""}
 
   <section class="panel" id="coverage"><h2>Every action in the app</h2>
     <p class="intro">Read from the code itself (<code>scripts/demo/export-actions.mts</code>). Each row links to the step that tests it; red rows have no step yet.</p>
